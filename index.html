@@ -7,14 +7,14 @@
     <script>
       (function () {
         var root = document.documentElement;
-        var palettes = ["midnight", "apricot", "pastel", "lavender-mist"];
+        var palettes = ["midnight", "apricot", "pastel", "orchid", "moss"];
         var fonts = ["inter", "cooper-hewitt", "poppins"];
         var saved = localStorage.getItem("uimi-palette");
         var font = localStorage.getItem("uimi-font");
         var display = localStorage.getItem("uimi-font-display");
         var shell = localStorage.getItem("uimi-shell");
         var glass = localStorage.getItem("uimi-glass-mode");
-        root.setAttribute("data-uimi-palette", palettes.indexOf(saved) >= 0 ? saved : "lavender-mist");
+        root.setAttribute("data-uimi-palette", palettes.indexOf(saved) >= 0 ? saved : "orchid");
         root.setAttribute("data-uimi-font", fonts.indexOf(font) >= 0 ? font : "inter");
         root.setAttribute("data-uimi-display", fonts.indexOf(display) >= 0 ? display : "inter");
         root.setAttribute("data-uimi-shell", shell === "navbar" ? "navbar" : "sidebar");
@@ -25,7 +25,7 @@
         );
       })();
     </script>
-    <link rel="stylesheet" href="uimi.css?v=studio70" />
+    <link rel="stylesheet" href="uimi.css?v=studio73" />
   </head>
   <body class="uimi-body">
     <!-- AUTHORING ONLY — Design bar / Paint / Move / Glass. Not product UI. Do not copy into apps. -->
@@ -50,7 +50,8 @@
             <option value="apricot">Apricot</option>
             <option value="midnight">Midnight</option>
             <option value="pastel">Pastel</option>
-            <option value="lavender-mist">Lavender Mist</option>
+            <option value="orchid">Orchid</option>
+            <option value="moss">Moss</option>
           </select>
         </label>
         <label class="uimi-font-picker">
@@ -238,7 +239,8 @@
               <button class="uimi-theme-choice" type="button" role="menuitemradio" data-uimi-theme-choice="apricot" aria-pressed="false"><span class="uimi-theme-swatch" aria-hidden="true"></span>Apricot</button>
               <button class="uimi-theme-choice" type="button" role="menuitemradio" data-uimi-theme-choice="midnight" aria-pressed="false"><span class="uimi-theme-swatch" aria-hidden="true"></span>Midnight</button>
               <button class="uimi-theme-choice" type="button" role="menuitemradio" data-uimi-theme-choice="pastel" aria-pressed="false"><span class="uimi-theme-swatch" aria-hidden="true"></span>Pastel</button>
-              <button class="uimi-theme-choice" type="button" role="menuitemradio" data-uimi-theme-choice="lavender-mist" aria-pressed="false"><span class="uimi-theme-swatch" aria-hidden="true"></span>Lavender Mist</button>
+              <button class="uimi-theme-choice" type="button" role="menuitemradio" data-uimi-theme-choice="orchid" aria-pressed="false"><span class="uimi-theme-swatch" aria-hidden="true"></span>Orchid</button>
+              <button class="uimi-theme-choice" type="button" role="menuitemradio" data-uimi-theme-choice="moss" aria-pressed="false"><span class="uimi-theme-swatch" aria-hidden="true"></span>Moss</button>
             </div>
           </div>
           <button class="uimi-icon-btn uimi-signout" type="button" data-uimi-sign-out>
@@ -341,7 +343,8 @@
                 <button class="uimi-theme-choice" type="button" role="menuitemradio" data-uimi-theme-choice="apricot" aria-pressed="false"><span class="uimi-theme-swatch" aria-hidden="true"></span>Apricot</button>
                 <button class="uimi-theme-choice" type="button" role="menuitemradio" data-uimi-theme-choice="midnight" aria-pressed="false"><span class="uimi-theme-swatch" aria-hidden="true"></span>Midnight</button>
                 <button class="uimi-theme-choice" type="button" role="menuitemradio" data-uimi-theme-choice="pastel" aria-pressed="false"><span class="uimi-theme-swatch" aria-hidden="true"></span>Pastel</button>
-                <button class="uimi-theme-choice" type="button" role="menuitemradio" data-uimi-theme-choice="lavender-mist" aria-pressed="false"><span class="uimi-theme-swatch" aria-hidden="true"></span>Lavender Mist</button>
+                <button class="uimi-theme-choice" type="button" role="menuitemradio" data-uimi-theme-choice="orchid" aria-pressed="false"><span class="uimi-theme-swatch" aria-hidden="true"></span>Orchid</button>
+                <button class="uimi-theme-choice" type="button" role="menuitemradio" data-uimi-theme-choice="moss" aria-pressed="false"><span class="uimi-theme-swatch" aria-hidden="true"></span>Moss</button>
               </div>
             </div>
             <button class="uimi-icon-btn uimi-signout" type="button" data-uimi-sign-out>
@@ -1942,6 +1945,6 @@
       <svg class="uimi-copy-fab__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
       <svg class="uimi-copy-fab__done" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7"/></svg>
     </button>
-    <script src="uimi.js?v=studio65"></script>
+    <script src="uimi.js?v=studio73"></script>
   </body>
 </html>

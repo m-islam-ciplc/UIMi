@@ -7,23 +7,15 @@
     midnight: { font: "inter", display: "inter" },
     apricot: { font: "inter", display: "inter" },
     pastel: { font: "inter", display: "inter" },
-    "lavender-mist": { font: "inter", display: "inter" },
+    orchid: { font: "inter", display: "inter" },
+    moss: { font: "inter", display: "inter" },
   };
   const palettes = Object.keys(themes);
-  // One-time default migration: mark the kit as on lavender-mist defaults, but do not
-  // overwrite an already-valid saved palette (head script + user choice win).
-  if (localStorage.getItem("uimi-theme-set") !== "lavender-mist") {
-    const existing = localStorage.getItem("uimi-palette");
-    if (!palettes.includes(existing)) {
-      localStorage.setItem("uimi-palette", "lavender-mist");
-    }
-    localStorage.setItem("uimi-theme-set", "lavender-mist");
-  }
   const savedPalette = localStorage.getItem("uimi-palette");
-  const initialPalette = palettes.includes(savedPalette) ? savedPalette : "lavender-mist";
+  const initialPalette = palettes.includes(savedPalette) ? savedPalette : "orchid";
 
   const applyPalette = (id) => {
-    const next = palettes.includes(id) ? id : "lavender-mist";
+    const next = palettes.includes(id) ? id : "orchid";
     const prev =
       root.getAttribute("data-uimi-palette") || localStorage.getItem("uimi-palette") || "";
     const changed = Boolean(prev) && prev !== next;
@@ -791,7 +783,7 @@
 
     const setupAttrs = () => {
       const shell = root.getAttribute("data-uimi-shell") || "sidebar";
-      const palette = root.getAttribute("data-uimi-palette") || "lavender-mist";
+      const palette = root.getAttribute("data-uimi-palette") || "orchid";
       const font = root.getAttribute("data-uimi-font") || "inter";
       const display = root.getAttribute("data-uimi-display") || font;
       const glass = root.getAttribute("data-uimi-glass") === "on" ? "on" : "off";

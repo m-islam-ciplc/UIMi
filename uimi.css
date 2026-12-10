@@ -567,8 +567,8 @@
   --uimi-mark-ink: #142238;
 }
 
-/* Lavender Mist — soft violet wash + orchid accents (Fillow-inspired) */
-[data-uimi-palette="lavender-mist"] {
+/* Orchid — soft violet wash + orchid accents (Fillow-inspired) */
+[data-uimi-palette="orchid"] {
   --uimi-bg: #f3f0f9;
   --uimi-surface: #ffffff;
   --uimi-ink: #393939;
@@ -629,6 +629,70 @@
   --uimi-radius-sm: 2px;
   --uimi-mark-bg: var(--uimi-chart-accent-2);
   --uimi-mark-ink: #393939;
+}
+
+/* Moss — Giftledger-inspired forest green + warm paper */
+[data-uimi-palette="moss"] {
+  --uimi-bg: #f5f7ef;
+  --uimi-surface: #ffffff;
+  --uimi-ink: #172131;
+  --uimi-muted: color-mix(in srgb, #172131 62%, transparent);
+  --uimi-line: #dce1e8;
+  --uimi-navy: #293f31;
+  --uimi-navy-2: #416c56;
+  --uimi-primary: #416c56;
+  --uimi-primary-hover: #355a47;
+  --uimi-primary-ink: #ffffff;
+  --uimi-info: #4a6b8a;
+  --uimi-info-ink: #ffffff;
+  --uimi-success: #186345;
+  --uimi-success-ink: #ffffff;
+  --uimi-warning: #b26716;
+  --uimi-warning-ink: #fff8f0;
+  --uimi-danger: #a32d38;
+  --uimi-danger-ink: #ffffff;
+  --uimi-shadow: 0 1px 2px color-mix(in srgb, #293f31 12%, transparent), 0 10px 28px color-mix(in srgb, #416c56 14%, transparent);
+  --uimi-shadow-sm: 0 1px 2px color-mix(in srgb, #293f31 10%, transparent);
+  --uimi-shadow-card: drop-shadow(0 4px 12px color-mix(in srgb, #416c56 16%, transparent));
+  --uimi-shadow-icon: 0 2px 6px color-mix(in srgb, #416c56 14%, transparent);
+  --uimi-tint: #e9f3e8;
+  --uimi-tint-line: #416c56;
+  --uimi-chrome: #293f31;
+  --uimi-chrome-ink: #d9dfee;
+  --uimi-chrome-muted: color-mix(in srgb, #d9dfee 78%, transparent);
+  --uimi-chrome-soft: color-mix(in srgb, #d9dfee 62%, transparent);
+  --uimi-chrome-faint: color-mix(in srgb, #d9dfee 48%, transparent);
+  --uimi-chrome-dim: color-mix(in srgb, #d9dfee 68%, transparent);
+  --uimi-chrome-line: color-mix(in srgb, #ffffff 16%, transparent);
+  --uimi-chrome-hover: #ffffff;
+  --uimi-chrome-hover-bg: color-mix(in srgb, #ffffff 12%, transparent);
+  --uimi-chrome-field: color-mix(in srgb, #ffffff 10%, transparent);
+  --uimi-chrome-field-line: color-mix(in srgb, #ffffff 16%, transparent);
+  --uimi-navy-ink: #d9dfee;
+  --uimi-focus: 0 0 0 3px color-mix(in srgb, #416c56 40%, transparent);
+  --uimi-auth-bg: #f5f7ef;
+  --uimi-auth-brand: var(--uimi-primary);
+  --uimi-auth-brand-ink: var(--uimi-primary-ink);
+  --uimi-auth-brand-muted: color-mix(in srgb, #ffffff 72%, #e9f3e8);
+  --uimi-auth-card: #ffffff;
+  --uimi-font: Inter, "Segoe UI", system-ui, sans-serif;
+  --uimi-font-display: Inter, "Segoe UI", system-ui, sans-serif;
+  --uimi-chart-accent: #416c56;
+  --uimi-chart-accent-2: #b26716;
+  --uimi-chart-1: #416c56;
+  --uimi-chart-2: #293f31;
+  --uimi-chart-3: #186345;
+  --uimi-chart-4: #7a9b7e;
+  --uimi-chart-5: #b26716;
+  --uimi-chart-6: #4a6b8a;
+  --uimi-chart-7: #a32d38;
+  --uimi-chart-8: #c5d4b8;
+  --uimi-chart-9: #6f8f72;
+  --uimi-chart-10: #355a47;
+  --uimi-radius: 4px;
+  --uimi-radius-sm: 2px;
+  --uimi-mark-bg: var(--uimi-chart-accent-2);
+  --uimi-mark-ink: #ffffff;
 }
 
 [data-uimi-font="inter"] {
@@ -2380,8 +2444,12 @@ html:not([data-uimi-session="in"]) .uimi-signout {
   background: #e8a598;
 }
 
-.uimi-theme-choice[data-uimi-theme-choice="lavender-mist"] .uimi-theme-swatch {
+.uimi-theme-choice[data-uimi-theme-choice="orchid"] .uimi-theme-swatch {
   background: #886cc0;
+}
+
+.uimi-theme-choice[data-uimi-theme-choice="moss"] .uimi-theme-swatch {
+  background: #416c56;
 }
 
 /* Product modal + popup — shippable chrome */

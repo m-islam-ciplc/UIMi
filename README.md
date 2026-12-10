@@ -76,7 +76,7 @@ Themes are palette + type + shell — not Liquid Glass.
 
 | Attribute | Values | Role |
 | --- | --- | --- |
-| `data-uimi-palette` | `apricot` · `midnight` · `pastel` · `lavender-mist` | Colors |
+| `data-uimi-palette` | `apricot` · `midnight` · `pastel` · `orchid` · `moss` | Colors |
 | `data-uimi-font` | `inter` · `cooper-hewitt` · `poppins` | UI typeface |
 | `data-uimi-display` | same | Headings |
 | `data-uimi-shell` | `sidebar` · `navbar` | App chrome layout |
@@ -221,4 +221,4 @@ Agent / Cursor notes: see [AGENTS.md](AGENTS.md).
 - Icons: [Lucide](https://lucide.dev/) (ISC), vendored in `icons/`
 - Catalog brand mark (`.uimi-kit-mark` only): [letter U](https://www.flaticon.com/free-icon/letter-u_8149880) (Flaticon — attribution required). Do not ship in product apps; use your own logo in `.uimi-mark`.
 - Fonts: [Inter](https://open-foundry.com/fonts/inter), [Cooper Hewitt](https://open-foundry.com/fonts/cooper-hewitt), [Poppins](https://fonts.google.com/specimen/Poppins) (OFL)
-- Palettes: Apricot / Pastel via Coolors; Lavender Mist; Midnight
+- Palettes: Apricot · Midnight · Pastel · Orchid · Moss

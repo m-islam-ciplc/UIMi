@@ -1,6 +1,6 @@
 # Soft / pastel multi-hue UI semantic color norms
 
-**Scope:** Professional product UI themes (kits, design systems, Tailwind/shadcn/DaisyUI), 2020–2026 preference. Judging whether UIMi Pastel’s coral + sky + mint + butter + rose set is a normal, coherent pattern vs mono-hue peach ramps and vs UIMi `lavender-mist`.
+**Scope:** Professional product UI themes (kits, design systems, Tailwind/shadcn/DaisyUI), 2020–2026 preference. Judging whether UIMi Pastel’s coral + sky + mint + butter + rose set is a normal, coherent pattern vs mono-hue peach ramps and vs UIMi `orchid`.
 
 **Palette under review (UIMi Pastel, from `uimi.css`):**
 
@@ -114,10 +114,10 @@ Monotony comes from **too little hue variety in the whole UI** (everything peach
 ## Relative to lavender-violet themes (purple/green/gold/pink roles): is the reviewed set similarly structured?
 
 ### Takeaway
-Yes. UIMi `lavender-mist` and UIMi `pastel` use the same architecture: **brand family for primary/chrome/bg**, then **multi-hue status** (cool info, green success, gold warning, pink danger). Pastel is not a stranger pattern; it is the warm-blush twin of the violet theme.
+Yes. UIMi `orchid` and UIMi `pastel` use the same architecture: **brand family for primary/chrome/bg**, then **multi-hue status** (cool info, green success, gold warning, pink danger). Pastel is not a stranger pattern; it is the warm-blush twin of the violet theme.
 
 ### Cited Findings
-- UIMi `lavender-mist` tokens: primary `#886cc0`, info `#a78bfa`, success `#7c9a7e`, warning `#e8b86d`, danger `#e07a9a`, bg `#f3f0f9` — local `uimi.css` `[data-uimi-palette="lavender-mist"]`
+- UIMi `orchid` tokens: primary `#886cc0`, info `#a78bfa`, success `#7c9a7e`, warning `#e8b86d`, danger `#e07a9a`, bg `#f3f0f9` — local `uimi.css` `[data-uimi-palette="orchid"]`
 - UIMi `pastel` tokens: primary `#e8a598`, info `#8fb4e0`, success `#8fbf9a`, warning `#e0c06a`, danger `#e08a9e`, chrome `#c97b8a`, bg `#fcf7f6` — local `uimi.css` `[data-uimi-palette="pastel"]`
 - Approximate HSL comparison (computed for this note):
 
@@ -135,7 +135,7 @@ Yes. UIMi `lavender-mist` and UIMi `pastel` use the same architecture: **brand f
 
 ### Inferences
 - Structure parity: both themes are **brand mono-family + conventional multi-hue semantics**.
-- Difference of note: in lavender-mist, **info (`#a78bfa`) sits in the same violet family as primary**, so info is less “distinct blue” than Pastel’s sky `#8fb4e0`. Pastel actually separates info from brand **more** clearly than lavender-mist does.
+- Difference of note: in orchid, **info (`#a78bfa`) sits in the same violet family as primary**, so info is less “distinct blue” than Pastel’s sky `#8fb4e0`. Pastel actually separates info from brand **more** clearly than orchid does.
 - Shared risk pattern: both use **pink/rose danger** near warm accents; Pastel’s risk is higher because primary is already coral (H10) next to danger (H346) — ~24° apart vs lavender primary (H260) vs danger (H341) — much farther.
 - Softness parity: Pastel roles sit ~L65–75; lavender success is darker/duller (L55, S13%), so lavender status hierarchy is a bit more “muted sage” while Pastel success is softer mint.
 
@@ -168,7 +168,7 @@ Keep the multi-hue status set (it is normal and useful). Cohesion should come fr
 5. **Match chroma bands:** success `#8fbf9a` is notably less saturated (S~27%) than warning/danger (~58–66%); either soften warning/danger slightly or enrich success so the status row feels one “pastel weight.”
 6. **Usage rules beat hex tweaks:** status colors for alerts/badges/charts only; one coral primary CTA per view; mint/sky never equal-weight CTAs (Pastel Pop / Pastel Transfer pattern).
 7. **Preserve dark warm ink** (`#2a1612` and role `*-ink` tokens) — this already follows the two-layer pastel system.
-8. **Relative to lavender-mist:** treat Pastel as the warm twin — same role map, different brand wash — rather than inventing a separate “all peach” philosophy.
+8. **Relative to orchid:** treat Pastel as the warm twin — same role map, different brand wash — rather than inventing a separate “all peach” philosophy.
 
 ### Gaps
 - Exact retuned hex proposals were out of scope for this research pass; recommendations are structural.
@@ -193,6 +193,6 @@ Keep the multi-hue status set (it is normal and useful). Cohesion should come fr
 | [ColorArchive pastel guide + production note](https://colorarchive.org/guides/pastel-color-palette/) | Monotony/muddle / temperature / contrast heuristics |
 | [UXPin color palette 2026](https://www.uxpin.com/studio/blog/choose-color-pallete/) | Harmony types for UI |
 | [Ramotion app palette principles](https://www.ramotion.com/blog/app-design-color-palette/) | Pastel + multi-color control / 60-30-10 |
-| Local `uimi.css` pastel + lavender-mist blocks | Direct comparison for UIMi |
+| Local `uimi.css` pastel + orchid blocks | Direct comparison for UIMi |
 
 **Not found / weak:** dedicated Carbon or Spectrum “soft pastel” theme packs; peer-reviewed studies of pastel multi-hue muddle thresholds.
