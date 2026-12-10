@@ -332,9 +332,9 @@
   --uimi-chrome-field-line: color-mix(in srgb, #e8eef8 14%, transparent);
   --uimi-navy-ink: #e8eef8;
   --uimi-auth-bg: #070b12;
-  --uimi-auth-brand: #0a1220;
-  --uimi-auth-brand-ink: #e8eef8;
-  --uimi-auth-brand-muted: #8b9bb4;
+  --uimi-auth-brand: var(--uimi-primary);
+  --uimi-auth-brand-ink: var(--uimi-primary-ink);
+  --uimi-auth-brand-muted: color-mix(in srgb, var(--uimi-primary-ink) 62%, transparent);
   --uimi-auth-card: #121826;
 
   --uimi-font: Inter, "Segoe UI", system-ui, sans-serif;
@@ -414,9 +414,9 @@
   --uimi-navy-ink: #e8eef8;
   --uimi-focus: 0 0 0 3px color-mix(in srgb, #22d3ee 40%, transparent);
   --uimi-auth-bg: #070b12;
-  --uimi-auth-brand: #0a1220;
-  --uimi-auth-brand-ink: #e8eef8;
-  --uimi-auth-brand-muted: #8b9bb4;
+  --uimi-auth-brand: var(--uimi-primary);
+  --uimi-auth-brand-ink: var(--uimi-primary-ink);
+  --uimi-auth-brand-muted: color-mix(in srgb, var(--uimi-primary-ink) 62%, transparent);
   --uimi-auth-card: #121826;
   --uimi-font: Inter, "Segoe UI", system-ui, sans-serif;
   --uimi-font-display: Inter, "Segoe UI", system-ui, sans-serif;
@@ -479,8 +479,8 @@
   --uimi-navy-ink: #fff8f0;
   --uimi-focus: 0 0 0 3px color-mix(in srgb, #b5838d 40%, transparent);
   --uimi-auth-bg: #fcf7f6;
-  --uimi-auth-brand: #b5838d;
-  --uimi-auth-brand-ink: #fff8f0;
+  --uimi-auth-brand: var(--uimi-primary);
+  --uimi-auth-brand-ink: var(--uimi-primary-ink);
   --uimi-auth-brand-muted: color-mix(in srgb, #023047 55%, #e5989b);
   --uimi-auth-card: #fff9f7;
   --uimi-font: Inter, "Segoe UI", system-ui, sans-serif;
@@ -543,8 +543,8 @@
   --uimi-navy-ink: #fff8f6;
   --uimi-focus: 0 0 0 3px color-mix(in srgb, #8fb4e0 45%, transparent);
   --uimi-auth-bg: #fcf7f6;
-  --uimi-auth-brand: #e8a598;
-  --uimi-auth-brand-ink: #2a1612;
+  --uimi-auth-brand: var(--uimi-primary);
+  --uimi-auth-brand-ink: var(--uimi-primary-ink);
   --uimi-auth-brand-muted: color-mix(in srgb, #2a1612 70%, #8fb4e0);
   --uimi-auth-card: #fff5f7;
   --uimi-font: Inter, "Segoe UI", system-ui, sans-serif;
@@ -607,8 +607,8 @@
   --uimi-navy-ink: #ffffff;
   --uimi-focus: 0 0 0 3px color-mix(in srgb, #886cc0 40%, transparent);
   --uimi-auth-bg: #f3f0f9;
-  --uimi-auth-brand: #886cc0;
-  --uimi-auth-brand-ink: #ffffff;
+  --uimi-auth-brand: var(--uimi-primary);
+  --uimi-auth-brand-ink: var(--uimi-primary-ink);
   --uimi-auth-brand-muted: color-mix(in srgb, #ffffff 72%, #ffa7d7);
   --uimi-auth-card: #ffffff;
   --uimi-font: Inter, "Segoe UI", system-ui, sans-serif;
@@ -707,8 +707,9 @@ a {
 }
 
 .uimi-app {
+  --uimi-sidebar-width: clamp(220px, calc(100vw * var(--uimi-phi-minor) * var(--uimi-phi-minor)), 280px);
   display: grid;
-  grid-template-columns: clamp(220px, calc(100vw * var(--uimi-phi-minor) * var(--uimi-phi-minor)), 280px) minmax(0, 1fr);
+  grid-template-columns: var(--uimi-sidebar-width) minmax(0, 1fr);
   grid-template-areas: "side main";
   min-height: 100vh;
 }
@@ -1000,12 +1001,11 @@ html[data-uimi-glass="on"] .uimi-studio__cluster[aria-label="Liquid Glass"] {
   cursor: not-allowed;
 }
 
-html[data-uimi-paint-mode="on"] .uimi-app [data-uimi-paint],
+html[data-uimi-paint-mode="on"] .uimi-app [data-uimi-paint]:not(.uimi-auth-slant),
 html[data-uimi-paint-mode="on"] .uimi-app .uimi-card,
 html[data-uimi-paint-mode="on"] .uimi-app .uimi-btn,
 html[data-uimi-paint-mode="on"] .uimi-app .uimi-auth,
 html[data-uimi-paint-mode="on"] .uimi-app .uimi-auth-brand,
-html[data-uimi-paint-mode="on"] .uimi-app .uimi-auth-slant,
 html[data-uimi-paint-mode="on"] .uimi-app .uimi-auth-card,
 html[data-uimi-paint-mode="on"] .uimi-app .uimi-input,
 html[data-uimi-paint-mode="on"] .uimi-app .uimi-banner,
@@ -1185,7 +1185,7 @@ html[data-uimi-paint-sample="color"] .uimi-app {
   cursor: crosshair;
 }
 
-html[data-uimi-move-mode="on"] .uimi-app [data-uimi-paint],
+html[data-uimi-move-mode="on"] .uimi-app [data-uimi-paint]:not(.uimi-auth-slant),
 html[data-uimi-move-mode="on"] .uimi-app .uimi-card,
 html[data-uimi-move-mode="on"] .uimi-app .uimi-btn,
 html[data-uimi-move-mode="on"] .uimi-app .uimi-auth-brand,
@@ -1317,12 +1317,17 @@ html[data-uimi-move-mode="on"] .uimi-move-hot {
 }
 
 .uimi-auth--split {
-  grid-template-columns: minmax(280px, 1.618fr) minmax(320px, 1fr);
+  grid-template-columns: minmax(320px, 2fr) minmax(280px, 1fr);
   background: var(--uimi-auth-bg);
 }
 
 .uimi-auth--split.uimi-auth--slant {
-  overflow: hidden;
+  --uimi-auth-shadow-ink: var(--uimi-primary);
+  /* visible so the wedge drop-shadow is not clipped at the auth edge */
+  overflow: visible;
+  /* Right inset matches sidebar width so the card isn't jammed to the edge */
+  padding-right: var(--uimi-sidebar-width, 220px);
+  box-sizing: border-box;
 }
 
 .uimi-auth--split.uimi-auth--slant .uimi-auth-brand {
@@ -1331,34 +1336,45 @@ html[data-uimi-move-mode="on"] .uimi-move-hot {
   overflow: visible;
 }
 
-.uimi-auth--split.uimi-auth--slant .uimi-auth-slant {
+/* Sharp "/" wedge: inherits brand fill so Paint on the brand keeps one colour. */
+html:not([data-uimi-glass="on"]) .uimi-auth--split.uimi-auth--slant .uimi-auth-slant {
   position: absolute;
   top: 0;
   bottom: 0;
   left: calc(100% - 2px);
-  width: clamp(56px, calc(100% * var(--uimi-phi-minor) * var(--uimi-phi-minor)), 120px);
+  width: clamp(72px, 18%, 160px);
   background: inherit;
-  background-color: inherit;
   clip-path: polygon(0 0, 100% 0, 0 100%);
-  pointer-events: auto;
+  pointer-events: none;
   z-index: 3;
+  filter:
+    drop-shadow(3px 2px 3px color-mix(in srgb, var(--uimi-auth-shadow-ink) 50%, transparent))
+    drop-shadow(9px 5px 10px color-mix(in srgb, var(--uimi-auth-shadow-ink) 40%, transparent));
 }
 
-/* Glass on: drop the diagonal — solid/off keeps slant, glass uses a straight split */
-html[data-uimi-glass="on"] .uimi-auth--split.uimi-auth--slant .uimi-auth-slant,
-html[data-uimi-glass="on"] .uimi-auth--split.uimi-auth--slant .uimi-auth-brand::after {
-  display: none;
-}
-
-.uimi-auth--split.uimi-auth--slant .uimi-auth-brand::after {
+html[data-uimi-glass="on"] .uimi-auth--split.uimi-auth--slant .uimi-auth-slant {
   display: none;
 }
 
 .uimi-auth--split.uimi-auth--slant .uimi-auth-card {
   position: relative;
   z-index: 2;
-  box-shadow: none;
+  box-shadow:
+    3px 2px 3px color-mix(in srgb, var(--uimi-auth-shadow-ink) 50%, transparent),
+    9px 5px 10px color-mix(in srgb, var(--uimi-auth-shadow-ink) 40%, transparent);
   align-self: center;
+  justify-self: end;
+  /* Kill base `margin: auto` so the card sits flush against the sidebar-width padding. */
+  margin: auto 0;
+}
+
+/* Glass on: straight split — drop slant-only card offset/shadow */
+html[data-uimi-glass="on"] .uimi-auth--split.uimi-auth--slant {
+  padding-right: 0;
+}
+
+html[data-uimi-glass="on"] .uimi-auth--split.uimi-auth--slant .uimi-auth-card {
+  box-shadow: none;
   justify-self: center;
 }
 
@@ -1395,30 +1411,7 @@ html[data-uimi-glass="on"] .uimi-auth--split.uimi-auth--slant .uimi-auth-brand::
   background: var(--uimi-auth-bg);
 }
 
-.uimi-auth--bar {
-  grid-template-rows: auto 1fr;
-  grid-template-columns: 1fr;
-  background: var(--uimi-auth-bg);
-}
-
-.uimi-auth-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 20px;
-  background: var(--uimi-auth-brand);
-  color: var(--uimi-auth-brand-ink);
-}
-
-.uimi-auth-bar .uimi-brand {
-  border: 0;
-  margin: 0;
-  padding: 0;
-}
-
-.uimi-auth--center .uimi-auth-card,
-.uimi-auth--bar .uimi-auth-card {
+.uimi-auth--center .uimi-auth-card {
   width: min(100%, calc(248px * var(--uimi-phi)));
   margin: auto;
 }
@@ -1492,12 +1485,80 @@ html[data-uimi-glass="on"] .uimi-auth--split.uimi-auth--slant .uimi-auth-brand::
   gap: 12px;
 }
 
-.uimi-check {
+.uimi-check,
+.uimi-radio {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   font-size: 11px;
   color: var(--uimi-muted);
+  cursor: pointer;
+}
+
+.uimi-check input,
+.uimi-radio input {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1px solid var(--uimi-line);
+  background: var(--uimi-surface);
+  color: var(--uimi-primary-ink);
+  cursor: pointer;
+}
+
+.uimi-check input {
+  border-radius: 3px;
+}
+
+.uimi-radio input {
+  border-radius: 50%;
+}
+
+.uimi-check input:checked,
+.uimi-radio input:checked {
+  border-color: var(--uimi-primary);
+  background: var(--uimi-primary);
+}
+
+.uimi-check input:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none'%3E%3Cpath d='M2.5 6.2 4.8 8.5 9.5 3.5' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.uimi-radio input:checked {
+  background-image: radial-gradient(circle, var(--uimi-primary-ink) 0 3px, transparent 3.5px);
+}
+
+.uimi-check input:focus-visible,
+.uimi-radio input:focus-visible {
+  outline: none;
+  box-shadow: var(--uimi-focus);
+}
+
+.uimi-check--sm input,
+.uimi-radio--sm input {
+  width: 14px;
+  height: 14px;
+}
+
+.uimi-choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.uimi-switch-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--uimi-ink);
   cursor: pointer;
 }
 
@@ -2043,7 +2104,9 @@ html:not([data-uimi-session="in"]) .uimi-signout {
 }
 
 .uimi-page-head .uimi-kicker {
+  margin: 0;
   color: var(--uimi-primary);
+  font-size: 12px;
 }
 
 .uimi-page-head .uimi-display {
@@ -2055,6 +2118,16 @@ html:not([data-uimi-session="in"]) .uimi-signout {
   margin: 0;
   max-width: calc(376px * var(--uimi-phi));
   color: var(--uimi-muted);
+}
+
+.uimi-banner > .uimi-kicker {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: var(--uimi-chrome-soft);
+}
+
+.uimi-banner > .uimi-display {
+  margin: 0 0 8px;
 }
 
 .uimi-note {
@@ -2309,6 +2382,146 @@ html:not([data-uimi-session="in"]) .uimi-signout {
 
 .uimi-theme-choice[data-uimi-theme-choice="lavender-mist"] .uimi-theme-swatch {
   background: #886cc0;
+}
+
+/* Product modal + popup — shippable chrome */
+html.uimi-modal-open {
+  overflow: hidden;
+}
+
+.uimi-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.uimi-modal[hidden] {
+  display: none;
+}
+
+.uimi-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--uimi-ink) 42%, transparent);
+}
+
+.uimi-modal__dialog {
+  position: relative;
+  z-index: 1;
+  width: min(420px, 100%);
+  max-height: min(80vh, 640px);
+  overflow: auto;
+  padding: 16px;
+  border: 1px solid var(--uimi-line);
+  border-radius: var(--uimi-radius);
+  background: var(--uimi-surface);
+  box-shadow: var(--uimi-shadow);
+  color: var(--uimi-ink);
+}
+
+.uimi-modal__dialog--sm {
+  width: min(320px, 100%);
+}
+
+.uimi-modal__dialog--lg {
+  width: min(560px, 100%);
+}
+
+.uimi-modal__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.uimi-modal__head h2,
+.uimi-modal__head h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.uimi-modal__body {
+  display: grid;
+  gap: 10px;
+  color: var(--uimi-ink);
+  font-size: 12px;
+}
+
+.uimi-modal__body > p {
+  margin: 0;
+  color: var(--uimi-muted);
+}
+
+.uimi-modal__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.uimi-popup-anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+.uimi-popup {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 40;
+  width: min(260px, calc(100vw - 32px));
+  padding: 10px;
+  border: 1px solid var(--uimi-line);
+  border-radius: var(--uimi-radius);
+  background: var(--uimi-surface);
+  box-shadow: var(--uimi-shadow);
+  color: var(--uimi-ink);
+}
+
+.uimi-popup[hidden] {
+  display: none;
+}
+
+.uimi-popup--end {
+  left: auto;
+  right: 0;
+}
+
+.uimi-popup__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.uimi-popup__head strong {
+  font-size: 12px;
+}
+
+.uimi-popup__body {
+  display: grid;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--uimi-muted);
+}
+
+.uimi-popup__body > p {
+  margin: 0;
+}
+
+.uimi-popup__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
 }
 
 .uimi-icon-btn:hover,
@@ -3116,9 +3329,56 @@ html:not([data-uimi-session="in"]) .uimi-signout {
   font-size: 11px;
 }
 
+.uimi-input--md,
+.uimi-select--md,
+.uimi-textarea--md {
+  min-height: 32px;
+  padding: 3px 9px;
+  font-size: 11px;
+}
+
+.uimi-input--sm,
+.uimi-select--sm,
+.uimi-textarea--sm {
+  min-height: 28px;
+  padding: 2px 8px;
+  font-size: 11px;
+}
+
 .uimi-textarea {
   min-height: calc(32px * 3);
   resize: vertical;
+}
+
+.uimi-textarea--md {
+  min-height: calc(32px * 3);
+}
+
+.uimi-textarea--sm {
+  min-height: calc(28px * 3);
+}
+
+.uimi-datepicker:has(.uimi-input--sm) .uimi-datepicker__btn {
+  width: 28px;
+  height: 28px;
+}
+
+.uimi-dateparts .uimi-dropdown__trigger.uimi-select--md {
+  min-height: 32px;
+}
+
+.uimi-dateparts .uimi-dropdown__trigger.uimi-select--sm {
+  min-height: 28px;
+  padding: 2px 18px 2px 6px;
+}
+
+.uimi-search--md {
+  min-height: 32px;
+}
+
+.uimi-search--sm {
+  min-height: 28px;
+  padding: 0 8px;
 }
 
 .uimi-input::placeholder,
@@ -4111,11 +4371,12 @@ html:not([data-uimi-session="in"]) .uimi-signout {
 
 .uimi-switch {
   position: relative;
+  flex: none;
   width: 38px;
-  height: 21px;
+  height: 22px;
   border: 0;
   border-radius: var(--uimi-radius-pill);
-  background: var(--uimi-lavender-400);
+  background: var(--uimi-line);
   cursor: pointer;
 }
 
@@ -4123,9 +4384,10 @@ html:not([data-uimi-session="in"]) .uimi-signout {
   content: "";
   position: absolute;
   inset: 2px auto 2px 2px;
-  width: 16px;
+  width: 18px;
   border-radius: 50%;
-  background: var(--uimi-floral-900);
+  background: var(--uimi-surface);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--uimi-ink) 18%, transparent);
   transition: transform 0.16s ease;
 }
 
@@ -4134,7 +4396,62 @@ html:not([data-uimi-session="in"]) .uimi-signout {
 }
 
 .uimi-switch[aria-checked="true"]::after {
-  transform: translateX(18px);
+  transform: translateX(16px);
+}
+
+.uimi-switch--sm {
+  width: 32px;
+  height: 18px;
+}
+
+.uimi-switch--sm::after {
+  width: 14px;
+}
+
+.uimi-switch--sm[aria-checked="true"]::after {
+  transform: translateX(14px);
+}
+
+.uimi-toggle {
+  display: inline-flex;
+  align-items: stretch;
+  min-height: 32px;
+  padding: 2px;
+  border: 1px solid var(--uimi-line);
+  border-radius: var(--uimi-radius-sm);
+  background: var(--uimi-bg);
+  gap: 2px;
+}
+
+.uimi-toggle--sm {
+  min-height: 28px;
+}
+
+.uimi-toggle__opt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: calc(var(--uimi-radius-sm) - 1px);
+  background: transparent;
+  color: var(--uimi-muted);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.uimi-toggle--sm .uimi-toggle__opt {
+  min-height: 24px;
+  padding: 0 10px;
+}
+
+.uimi-toggle__opt[aria-pressed="true"] {
+  background: var(--uimi-surface);
+  color: var(--uimi-ink);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--uimi-ink) 12%, transparent);
 }
 
 .uimi-alert {
@@ -4223,9 +4540,12 @@ html:not([data-uimi-session="in"]) .uimi-signout {
     grid-template-columns: 1fr;
   }
 
-  .uimi-auth--split.uimi-auth--slant .uimi-auth-brand::after,
   .uimi-auth--split.uimi-auth--slant .uimi-auth-slant {
     display: none;
+  }
+
+  .uimi-auth--split.uimi-auth--slant {
+    padding-right: 0;
   }
 
   .uimi-auth-brand {

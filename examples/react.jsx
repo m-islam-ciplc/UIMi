@@ -1,4 +1,6 @@
-import "./uimi.css";
+import "../uimi.css";
+
+// Set data-uimi-palette / data-uimi-glass on <html> in the host page.
 
 export function SaveButton() {
   return <button className="uimi-btn uimi-btn--primary">Save</button>;

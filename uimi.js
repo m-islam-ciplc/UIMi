@@ -10,8 +10,13 @@
     "lavender-mist": { font: "inter", display: "inter" },
   };
   const palettes = Object.keys(themes);
+  // One-time default migration: mark the kit as on lavender-mist defaults, but do not
+  // overwrite an already-valid saved palette (head script + user choice win).
   if (localStorage.getItem("uimi-theme-set") !== "lavender-mist") {
-    localStorage.setItem("uimi-palette", "lavender-mist");
+    const existing = localStorage.getItem("uimi-palette");
+    if (!palettes.includes(existing)) {
+      localStorage.setItem("uimi-palette", "lavender-mist");
+    }
     localStorage.setItem("uimi-theme-set", "lavender-mist");
   }
   const savedPalette = localStorage.getItem("uimi-palette");
@@ -180,7 +185,7 @@
   };
   writeSession(readSession(), localStorage.getItem(sessionKey) === "in");
 
-  const pages = ["login-1", "login-2", "dashboard-1", "dashboard-2", "dashboard-3", "buttons", "cards", "tables", "notifications", "badges", "charts", "forms", "tabs", "settings"];
+  const pages = ["login-1", "login-2", "dashboard-1", "dashboard-2", "dashboard-3", "buttons", "cards", "tables", "notifications", "modals", "badges", "charts", "forms", "tabs", "settings"];
   const loginPages = ["login-1", "login-2"];
   const workspacePages = pages.filter((id) => !loginPages.includes(id));
   const pageAliases = {
@@ -208,6 +213,7 @@
     cards: "Cards",
     tables: "Tables",
     notifications: "Notifications",
+    modals: "Modals",
     badges: "Badges",
     charts: "Charts",
     forms: "Forms",
@@ -371,6 +377,95 @@
     });
   });
 
+  const closeModals = () => {
+    document.querySelectorAll(".uimi-modal").forEach((modal) => {
+      modal.hidden = true;
+    });
+    document.documentElement.classList.remove("uimi-modal-open");
+  };
+
+  const openModal = (id) => {
+    const modal = document.querySelector(`.uimi-modal[data-uimi-modal="${id}"]`);
+    if (!modal) return;
+    closeModals();
+    closePopups();
+    modal.hidden = false;
+    document.documentElement.classList.add("uimi-modal-open");
+    modal.querySelector("[data-uimi-modal-focus], .uimi-modal__dialog")?.focus?.();
+  };
+
+  const closePopups = () => {
+    document.querySelectorAll(".uimi-popup").forEach((popup) => {
+      popup.hidden = true;
+    });
+    document.querySelectorAll("[data-uimi-popup-toggle]").forEach((button) => {
+      button.setAttribute("aria-expanded", "false");
+    });
+  };
+
+  document.querySelectorAll("[data-uimi-modal-open]").forEach((button) => {
+    button.addEventListener("click", () => {
+      openModal(button.getAttribute("data-uimi-modal-open"));
+    });
+  });
+
+  document.querySelectorAll("[data-uimi-modal-close]").forEach((node) => {
+    node.addEventListener("click", () => closeModals());
+  });
+
+  document.querySelectorAll(".uimi-popup-anchor").forEach((root) => {
+    const button = root.querySelector("[data-uimi-popup-toggle]");
+    const popup = root.querySelector(".uimi-popup");
+    if (!button || !popup) return;
+    button.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const open = popup.hidden;
+      closePopups();
+      closeChromeMenus();
+      if (open) {
+        popup.hidden = false;
+        button.setAttribute("aria-expanded", "true");
+      }
+    });
+    popup.addEventListener("click", (event) => event.stopPropagation());
+  });
+
+  document.querySelectorAll("[data-uimi-popup-close]").forEach((button) => {
+    button.addEventListener("click", () => closePopups());
+  });
+
+  const setSwitch = (button, on) => {
+    button.setAttribute("aria-checked", on ? "true" : "false");
+  };
+
+  document.querySelectorAll(".uimi-switch[role='switch']").forEach((button) => {
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      setSwitch(button, button.getAttribute("aria-checked") !== "true");
+    });
+  });
+
+  document.querySelectorAll(".uimi-switch-row").forEach((row) => {
+    row.addEventListener("click", (event) => {
+      if (event.target.closest(".uimi-switch")) return;
+      const button = row.querySelector(".uimi-switch[role='switch']");
+      if (!button) return;
+      event.preventDefault();
+      setSwitch(button, button.getAttribute("aria-checked") !== "true");
+    });
+  });
+
+  document.querySelectorAll("[data-uimi-toggle]").forEach((root) => {
+    const options = [...root.querySelectorAll(".uimi-toggle__opt")];
+    options.forEach((button) => {
+      button.addEventListener("click", () => {
+        options.forEach((option) => {
+          option.setAttribute("aria-pressed", option === button ? "true" : "false");
+        });
+      });
+    });
+  });
+
   const eventFrom = (event) => {
     const target = event.target;
     if (target instanceof Element) return target;
@@ -382,9 +477,13 @@
     const from = eventFrom(event);
     if (!from?.closest(".uimi-notify")) closeNotify();
     if (!from?.closest(".uimi-theme")) closeTheme();
+    if (!from?.closest(".uimi-popup-anchor")) closePopups();
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeChromeMenus();
+    if (event.key !== "Escape") return;
+    closeChromeMenus();
+    closePopups();
+    closeModals();
   });
 
   const chartTypes = ["bar", "hbar", "grouped", "line", "area", "spark", "donut", "pie", "gauge", "stacked"];
@@ -1085,6 +1184,7 @@
 
       ['[data-uimi-page="login-1"] .uimi-auth--split', "login1-shell"],
       ['[data-uimi-page="login-1"] .uimi-auth-brand', "login1-brand"],
+      ['[data-uimi-page="login-1"] .uimi-auth-slant', "login1-brand"],
       ['[data-uimi-page="login-1"] .uimi-auth-card', "login1-card"],
       ['[data-uimi-page="login-1"] .uimi-auth-card .uimi-kicker', "login1-card-kicker"],
       ['[data-uimi-page="login-1"] .uimi-auth-card .uimi-display', "login1-card-title"],
@@ -1094,8 +1194,6 @@
       ['[data-uimi-page="login-1"] .uimi-auth-card .uimi-link', "login1-card-link"],
       ['[data-uimi-page="login-1"] .uimi-auth-brand .uimi-display', "login1-brand-title"],
       ['[data-uimi-page="login-1"] .uimi-auth-brand .uimi-kicker', "login1-brand-kicker"],
-      ['[data-uimi-page="login-1"] .uimi-auth-brand > p:not(.uimi-kicker)', "login1-brand-copy"],
-      ['[data-uimi-page="login-1"] .uimi-mark', "login1-mark"],
 
       ['[data-uimi-page="login-2"] .uimi-auth--center', "login2-shell"],
       ['[data-uimi-page="login-2"] .uimi-auth-card', "login2-card"],
@@ -1105,7 +1203,6 @@
       ['[data-uimi-page="login-2"] .uimi-auth-card .uimi-input', "login2-card-input"],
       ['[data-uimi-page="login-2"] .uimi-auth-card .uimi-btn', "login2-card-btn"],
       ['[data-uimi-page="login-2"] .uimi-auth-card .uimi-link', "login2-card-link"],
-      ['[data-uimi-page="login-2"] .uimi-mark', "login2-mark"],
 
       ['[data-uimi-page="dashboard-1"]', "dash1-page"],
       ['[data-uimi-page="dashboard-1"] .uimi-banner', "dash1-banner"],
@@ -1158,7 +1255,6 @@
       "login2-card-input": "login1-card-input",
       "login2-card-btn": "login1-card-btn",
       "login2-card-link": "login1-card-link",
-      "login2-mark": "login1-mark",
       "dash1-page": "login1-shell",
       "dash1-banner": "login1-brand",
       "dash1-card": "login1-card",
@@ -2195,6 +2291,7 @@
       "uimi-navbar",
       "uimi-sidebar",
       "uimi-auth-card",
+      "uimi-auth-brand",
       "uimi-banner",
       "uimi-stat",
       "uimi-table-wrap",

@@ -131,6 +131,34 @@ In the preview: open the page you want → copy button in the corner (respects U
 <button class="uimi-btn uimi-btn--primary uimi-btn--pill uimi-btn--sm">Save</button>
 ```
 
+**Modals & popups** — modal = centered dialog (`.uimi-modal`); popup = panel under a button (`.uimi-popup`). Open with `data-uimi-modal-open` / `data-uimi-popup-toggle`. Escape or outside click closes.
+
+```html
+<button data-uimi-modal-open="confirm">Open</button>
+<div class="uimi-modal" data-uimi-modal="confirm" hidden>…</div>
+<div class="uimi-popup-anchor">
+  <button data-uimi-popup-toggle>Open</button>
+  <div class="uimi-popup" hidden>…</div>
+</div>
+```
+
+**Forms** — sizes match buttons: `--md` (32px, default) and `--sm` (28px). Use the same size on the field and its button. Also: checkbox (`.uimi-check`), radio (`.uimi-radio`), switch (`.uimi-switch`), toggle group (`.uimi-toggle`).
+
+```html
+<input class="uimi-input uimi-input--md" />
+<input class="uimi-input uimi-input--sm" />
+<select class="uimi-select uimi-select--sm">…</select>
+<textarea class="uimi-textarea uimi-textarea--sm"></textarea>
+<label class="uimi-search uimi-search--sm">…</label>
+<label class="uimi-check"><input type="checkbox" /> Opt in</label>
+<label class="uimi-radio"><input type="radio" name="plan" /> Monthly</label>
+<button class="uimi-switch" type="button" role="switch" aria-checked="false"></button>
+<div class="uimi-toggle" data-uimi-toggle>
+  <button class="uimi-toggle__opt" type="button" aria-pressed="true">List</button>
+  <button class="uimi-toggle__opt" type="button" aria-pressed="false">Board</button>
+</div>
+```
+
 **Cards**
 
 ```html
@@ -168,10 +196,10 @@ More patterns (forms, tabs, charts, alerts, pagination) live in `index.html` and
 | Login | `#login-1`, `#login-2` |
 | Dashboard | `#dashboard-1`, `#dashboard-2`, `#dashboard-3` |
 | Settings | `#settings` |
-| Components | `#buttons`, `#cards`, `#tables`, `#charts`, `#notifications`, `#badges`, `#forms`, `#tabs` |
+| Components | `#buttons`, `#cards`, `#tables`, `#charts`, `#notifications`, `#modals`, `#badges`, `#forms`, `#tabs` |
 
-- Login 1 — split brand + form  
-- Login 2 — centered card  
+- Login 1 — split brand + form (`uimi-auth--split uimi-auth--slant` + `<span class="uimi-auth-slant">`; glass off keeps the `/` wedge)  
+- Login 2 — centered card (`.uimi-auth--center` + `.uimi-auth-card` only — no `.uimi-card`)  
 - Dashboard 1 — hero + stats/charts  
 - Dashboard 2 — title + stats, no hero  
 - Dashboard 3 — work queue table + activity  

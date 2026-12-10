@@ -4,13 +4,28 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Console</title>
-    <link rel="stylesheet" href="uimi.css?v=studio51" />
     <script>
-      document.documentElement.setAttribute(
-        "data-uimi-session",
-        localStorage.getItem("uimi-session") === "in" || sessionStorage.getItem("uimi-session") === "in" ? "in" : "out"
-      );
+      (function () {
+        var root = document.documentElement;
+        var palettes = ["midnight", "apricot", "pastel", "lavender-mist"];
+        var fonts = ["inter", "cooper-hewitt", "poppins"];
+        var saved = localStorage.getItem("uimi-palette");
+        var font = localStorage.getItem("uimi-font");
+        var display = localStorage.getItem("uimi-font-display");
+        var shell = localStorage.getItem("uimi-shell");
+        var glass = localStorage.getItem("uimi-glass-mode");
+        root.setAttribute("data-uimi-palette", palettes.indexOf(saved) >= 0 ? saved : "lavender-mist");
+        root.setAttribute("data-uimi-font", fonts.indexOf(font) >= 0 ? font : "inter");
+        root.setAttribute("data-uimi-display", fonts.indexOf(display) >= 0 ? display : "inter");
+        root.setAttribute("data-uimi-shell", shell === "navbar" ? "navbar" : "sidebar");
+        root.setAttribute("data-uimi-glass", glass === "on" ? "on" : "off");
+        root.setAttribute(
+          "data-uimi-session",
+          localStorage.getItem("uimi-session") === "in" || sessionStorage.getItem("uimi-session") === "in" ? "in" : "out"
+        );
+      })();
     </script>
+    <link rel="stylesheet" href="uimi.css?v=studio70" />
   </head>
   <body class="uimi-body">
     <!-- AUTHORING ONLY — Design bar / Paint / Move / Glass. Not product UI. Do not copy into apps. -->
@@ -31,7 +46,7 @@
         <span class="uimi-studio__section-label">Appearance</span>
         <label class="uimi-font-picker">
           <span class="uimi-font-picker__label">Theme</span>
-          <select class="uimi-select uimi-select--compact" data-uimi-palette-select aria-label="Choose theme">
+          <select class="uimi-select uimi-select--compact uimi-select--md" data-uimi-palette-select aria-label="Choose theme">
             <option value="apricot">Apricot</option>
             <option value="midnight">Midnight</option>
             <option value="pastel">Pastel</option>
@@ -40,7 +55,7 @@
         </label>
         <label class="uimi-font-picker">
           <span class="uimi-font-picker__label">UI</span>
-          <select class="uimi-select uimi-select--compact" data-uimi-font-select aria-label="Choose UI typeface">
+          <select class="uimi-select uimi-select--compact uimi-select--md" data-uimi-font-select aria-label="Choose UI typeface">
             <option value="inter">Inter</option>
             <option value="cooper-hewitt">Cooper Hewitt</option>
             <option value="poppins">Poppins</option>
@@ -48,7 +63,7 @@
         </label>
         <label class="uimi-font-picker">
           <span class="uimi-font-picker__label">Headings</span>
-          <select class="uimi-select uimi-select--compact" data-uimi-display-select aria-label="Choose heading typeface">
+          <select class="uimi-select uimi-select--compact uimi-select--md" data-uimi-display-select aria-label="Choose heading typeface">
             <option value="inter">Inter</option>
             <option value="cooper-hewitt">Cooper Hewitt</option>
             <option value="poppins">Poppins</option>
@@ -106,7 +121,7 @@
         <span class="uimi-studio__section-label">Catalog</span>
         <label class="uimi-font-picker">
           <span class="uimi-font-picker__label">Usage</span>
-          <select class="uimi-select uimi-select--compact" data-uimi-stack-select aria-label="Choose framework">
+          <select class="uimi-select uimi-select--compact uimi-select--md" data-uimi-stack-select aria-label="Choose framework">
             <option value="html">HTML</option>
             <option value="react">React</option>
             <option value="vue">Vue</option>
@@ -163,6 +178,10 @@
             <svg class="uimi-nav-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 7 3 7 3 7H3s3 0 3-7"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>
             Notifications
           </a>
+          <a href="#modals">
+            <svg class="uimi-nav-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h5"/></svg>
+            Modals
+          </a>
           <a href="#badges">
             <svg class="uimi-nav-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 14.5 8.5 20.5 9.3 16.2 13.4 17.4 19.3 12 16.4 6.6 19.3 7.8 13.4 3.5 9.3 9.5 8.5 12 3z"/></svg>
             Badges
@@ -180,7 +199,7 @@
             Tabs
           </a>
         </nav>
-        <label class="uimi-search">
+        <label class="uimi-search uimi-search--md">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
           <input placeholder="Search accounts, invoices..." />
         </label>
@@ -266,6 +285,7 @@
             <a href="#charts">Charts</a>
             <p class="uimi-nav-label">Feedback</p>
             <a href="#notifications">Notifications</a>
+            <a href="#modals">Modals</a>
             <a href="#badges">Badges</a>
             <p class="uimi-nav-label">Inputs</p>
             <a href="#forms">Forms</a>
@@ -281,7 +301,7 @@
             <button class="uimi-icon-btn uimi-menu" type="button" data-uimi-sidebar-toggle aria-label="Open menu">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
             </button>
-            <label class="uimi-search">
+            <label class="uimi-search uimi-search--md">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
               <input placeholder="Search accounts, invoices..." />
             </label>
@@ -348,24 +368,24 @@
               <p class="uimi-auth-msg" data-uimi-login-msg hidden></p>
               <label class="uimi-field">
                 <span class="uimi-label">Work email</span>
-                <input class="uimi-input" name="email" type="email" autocomplete="off" value="m.islam@uimi.com" />
+                <input class="uimi-input uimi-input--md" name="email" type="email" autocomplete="off" value="m.islam@uimi.com" />
               </label>
               <label class="uimi-field">
                 <span class="uimi-label">Password</span>
-                <input class="uimi-input" name="password" type="password" autocomplete="off" value="uimi" />
+                <input class="uimi-input uimi-input--md" name="password" type="password" autocomplete="off" value="uimi" />
               </label>
               <div class="uimi-auth-row">
                 <label class="uimi-check"><input type="checkbox" name="remember" checked /> Remember me</label>
                 <button class="uimi-link" type="button" data-uimi-forgot>Forgot password</button>
               </div>
-              <button class="uimi-btn uimi-btn--primary" type="submit">Sign in</button>
+              <button class="uimi-btn uimi-btn--primary uimi-btn--md" type="submit">Sign in</button>
             </form>
           </section>
         </section>
 
         <section class="uimi-page" data-uimi-page="login-2" hidden>
           <section class="uimi-auth uimi-auth--center">
-            <form class="uimi-auth-card uimi-card" data-uimi-login>
+            <form class="uimi-auth-card" data-uimi-login>
               <div class="uimi-auth-card-head">
                 <div>
                   <p class="uimi-kicker" style="color:var(--uimi-primary)">Welcome back</p>
@@ -376,25 +396,24 @@
               <p class="uimi-auth-msg" data-uimi-login-msg hidden></p>
               <label class="uimi-field">
                 <span class="uimi-label">Work email</span>
-                <input class="uimi-input" name="email" type="email" autocomplete="off" value="m.islam@uimi.com" />
+                <input class="uimi-input uimi-input--md" name="email" type="email" autocomplete="off" value="m.islam@uimi.com" />
               </label>
               <label class="uimi-field">
                 <span class="uimi-label">Password</span>
-                <input class="uimi-input" name="password" type="password" autocomplete="off" value="uimi" />
+                <input class="uimi-input uimi-input--md" name="password" type="password" autocomplete="off" value="uimi" />
               </label>
               <div class="uimi-auth-row">
                 <label class="uimi-check"><input type="checkbox" name="remember" checked /> Remember me</label>
                 <button class="uimi-link" type="button" data-uimi-forgot>Forgot password</button>
               </div>
-              <button class="uimi-btn uimi-btn--primary" type="submit">Sign in</button>
+              <button class="uimi-btn uimi-btn--primary uimi-btn--md" type="submit">Sign in</button>
             </form>
           </section>
         </section>
 
         <section class="uimi-page" data-uimi-page="dashboard-1">
         <section class="uimi-card uimi-banner">
-          <p class="uimi-kicker">Overview</p>
-          <h1 class="uimi-display">Good afternoon, Amina</h1>
+          <h1 class="uimi-kicker">Good afternoon, Amina</h1>
           <p>Three invoices are waiting on approval and the Contoso migration is 10% complete. Review the pipeline before Friday’s finance meeting.</p>
           <div class="uimi-cluster">
             <a class="uimi-btn uimi-btn--white" href="#">Review invoices</a>
@@ -487,8 +506,7 @@
 
         <section class="uimi-page" data-uimi-page="dashboard-2" hidden>
         <header class="uimi-page-head">
-          <p class="uimi-kicker">Overview</p>
-          <h1 class="uimi-display">Overview</h1>
+          <h1 class="uimi-kicker">Overview</h1>
           <p>Accounts, delivery, and finance for this week.</p>
         </header>
         <section class="uimi-grid">
@@ -575,8 +593,7 @@
         <header class="uimi-page-head">
           <div class="uimi-cluster" style="justify-content:space-between;align-items:flex-end">
             <div>
-              <p class="uimi-kicker">Today</p>
-              <h1 class="uimi-display">Work queue</h1>
+              <h1 class="uimi-kicker">Today</h1>
               <p>Invoices waiting on finance, plus recent activity.</p>
             </div>
             <div class="uimi-cluster">
@@ -1359,6 +1376,134 @@
         </section>
         </section>
 
+        <section class="uimi-page" data-uimi-page="modals" hidden>
+        <aside class="uimi-note" aria-label="Modals">
+          <div class="uimi-note__bar" aria-hidden="true"><i></i><i></i><i></i><span>Modals</span></div>
+          <p>Modal and popup overlays, plus switch, radio, and toggle used inside them. Escape or outside click closes overlays.</p>
+        </aside>
+        <section class="uimi-grid">
+          <article class="uimi-card uimi-col-4">
+            <h3>Modal</h3>
+            <p class="uimi-muted">Centered over a dimmed page.</p>
+            <div class="uimi-cluster" style="margin-top:16px">
+              <button class="uimi-btn uimi-btn--primary uimi-btn--md" type="button" data-uimi-modal-open="user">Add user</button>
+              <button class="uimi-btn uimi-btn--border uimi-btn--md" type="button" data-uimi-modal-open="confirm">Confirm</button>
+            </div>
+          </article>
+          <article class="uimi-card uimi-col-4">
+            <h3>Popup</h3>
+            <p class="uimi-muted">Small panel under a button.</p>
+            <div class="uimi-cluster" style="margin-top:16px">
+              <div class="uimi-popup-anchor">
+                <button class="uimi-btn uimi-btn--primary uimi-btn--md" type="button" data-uimi-popup-toggle aria-expanded="false" aria-haspopup="dialog">Open popup</button>
+                <div class="uimi-popup" hidden role="dialog" aria-label="Export options">
+                  <div class="uimi-popup__head">
+                    <strong>Export</strong>
+                    <button class="uimi-icon-btn" type="button" data-uimi-popup-close aria-label="Close">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                    </button>
+                  </div>
+                  <div class="uimi-popup__body">
+                    <p>Download this table as CSV or PDF for finance.</p>
+                  </div>
+                  <div class="uimi-popup__foot">
+                    <button class="uimi-btn uimi-btn--ghost uimi-btn--sm" type="button" data-uimi-popup-close>Cancel</button>
+                    <button class="uimi-btn uimi-btn--primary uimi-btn--sm" type="button" data-uimi-popup-close>CSV</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="uimi-card uimi-col-4">
+            <h3>Switch · Radio · Toggle</h3>
+            <p class="uimi-muted">Also shown inside the Add user modal.</p>
+            <div style="display:grid;gap:14px;margin-top:16px">
+              <label class="uimi-switch-row">
+                <button class="uimi-switch" type="button" role="switch" aria-checked="true" aria-label="Send invite"></button>
+                Send invite email
+              </label>
+              <div class="uimi-choice-row" role="radiogroup" aria-label="Seat">
+                <label class="uimi-radio"><input type="radio" name="seat-demo" value="named" checked /> Named</label>
+                <label class="uimi-radio"><input type="radio" name="seat-demo" value="floating" /> Floating</label>
+              </div>
+              <div class="uimi-toggle" role="group" aria-label="Sign-in demo" data-uimi-toggle>
+                <button class="uimi-toggle__opt" type="button" aria-pressed="true">AD</button>
+                <button class="uimi-toggle__opt" type="button" aria-pressed="false">Local</button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <div class="uimi-modal" data-uimi-modal="confirm" hidden>
+          <div class="uimi-modal__backdrop" data-uimi-modal-close></div>
+          <div class="uimi-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="uimi-modal-confirm-title" tabindex="-1">
+            <div class="uimi-modal__head">
+              <h2 id="uimi-modal-confirm-title">Archive invoice?</h2>
+              <button class="uimi-icon-btn" type="button" data-uimi-modal-close aria-label="Close">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
+            </div>
+            <div class="uimi-modal__body">
+              <p>Invoice #2400 will move to the archive. You can restore it later from Settings.</p>
+            </div>
+            <div class="uimi-modal__foot">
+              <button class="uimi-btn uimi-btn--ghost uimi-btn--md" type="button" data-uimi-modal-close>Cancel</button>
+              <button class="uimi-btn uimi-btn--danger uimi-btn--md" type="button" data-uimi-modal-close>Archive</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="uimi-modal" data-uimi-modal="user" hidden>
+          <div class="uimi-modal__backdrop" data-uimi-modal-close></div>
+          <div class="uimi-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="uimi-modal-user-title" tabindex="-1">
+            <div class="uimi-modal__head">
+              <h2 id="uimi-modal-user-title">Add new user</h2>
+              <button class="uimi-icon-btn" type="button" data-uimi-modal-close aria-label="Close">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
+            </div>
+            <div class="uimi-modal__body">
+              <div class="uimi-field">
+                <span class="uimi-label">Sign-in *</span>
+                <div class="uimi-toggle" role="group" aria-label="Sign-in" data-uimi-toggle>
+                  <button class="uimi-toggle__opt" type="button" aria-pressed="true">AD</button>
+                  <button class="uimi-toggle__opt" type="button" aria-pressed="false">Local</button>
+                </div>
+              </div>
+              <label class="uimi-field">
+                <span class="uimi-label">Domain username *</span>
+                <input class="uimi-input uimi-input--md" type="text" placeholder="Type to search AD (e.g. m.islam)" data-uimi-modal-focus />
+                <span class="uimi-field-msg">Authorized users sign in with their AD password.</span>
+              </label>
+              <label class="uimi-field">
+                <span class="uimi-label">Email</span>
+                <input class="uimi-input uimi-input--md" type="email" autocomplete="off" />
+              </label>
+              <label class="uimi-field">
+                <span class="uimi-label">Full name</span>
+                <input class="uimi-input uimi-input--md" type="text" autocomplete="off" />
+              </label>
+              <div class="uimi-field">
+                <span class="uimi-label">Role *</span>
+                <div class="uimi-choice-row" role="radiogroup" aria-label="Role">
+                  <label class="uimi-radio"><input type="radio" name="user-role" value="admin" checked /> Admin</label>
+                  <label class="uimi-radio"><input type="radio" name="user-role" value="member" /> Member</label>
+                  <label class="uimi-radio"><input type="radio" name="user-role" value="viewer" /> Viewer</label>
+                </div>
+              </div>
+              <label class="uimi-switch-row">
+                <button class="uimi-switch" type="button" role="switch" aria-checked="true" aria-label="Send invite email"></button>
+                Send invite email
+              </label>
+            </div>
+            <div class="uimi-modal__foot">
+              <button class="uimi-btn uimi-btn--border uimi-btn--md" type="button" data-uimi-modal-close>Cancel</button>
+              <button class="uimi-btn uimi-btn--primary uimi-btn--md" type="button" data-uimi-modal-close>Create user</button>
+            </div>
+          </div>
+        </div>
+        </section>
+
         <section class="uimi-page" data-uimi-page="badges" hidden>
         <aside class="uimi-note" aria-label="Badges">
           <div class="uimi-note__bar" aria-hidden="true"><i></i><i></i><i></i><span>Badges</span></div>
@@ -1483,53 +1628,194 @@
         <section class="uimi-page" data-uimi-page="forms" hidden>
         <aside class="uimi-note" aria-label="Forms">
           <div class="uimi-note__bar" aria-hidden="true"><i></i><i></i><i></i><span>Forms</span></div>
-          <p>One sample of each control. Labels name the type. Dropdowns, dates, and fields stay in this catalog.</p>
+          <p>One sample of each control. Labels name the type. Sizes are mid (32) and small (28), same as buttons. Includes checkbox, radio, switch, and toggle.</p>
         </aside>
         <section class="uimi-card">
           <div class="uimi-grid">
             <label class="uimi-field uimi-col-6">
-              <span class="uimi-label">Text field</span>
-              <input class="uimi-input" type="text" value="Sample value" />
+              <span class="uimi-label">Text field · Mid</span>
+              <input class="uimi-input uimi-input--md" type="text" value="Sample value" />
             </label>
             <label class="uimi-field uimi-col-6">
-              <span class="uimi-label">Disabled</span>
-              <input class="uimi-input" type="text" value="Read only" disabled />
+              <span class="uimi-label">Text field · Small</span>
+              <input class="uimi-input uimi-input--sm" type="text" value="Sample value" />
             </label>
             <label class="uimi-field uimi-col-6">
-              <span class="uimi-label">Error</span>
-              <input class="uimi-input uimi-input--error" type="text" value="INV" />
+              <span class="uimi-label">Disabled · Mid</span>
+              <input class="uimi-input uimi-input--md" type="text" value="Read only" disabled />
+            </label>
+            <label class="uimi-field uimi-col-6">
+              <span class="uimi-label">Disabled · Small</span>
+              <input class="uimi-input uimi-input--sm" type="text" value="Read only" disabled />
+            </label>
+            <label class="uimi-field uimi-col-6">
+              <span class="uimi-label">Error · Mid</span>
+              <input class="uimi-input uimi-input--md uimi-input--error" type="text" value="INV" />
               <span class="uimi-field-msg uimi-field-msg--error">This field needs a valid value.</span>
             </label>
             <label class="uimi-field uimi-col-6">
-              <span class="uimi-label">Dropdown</span>
-              <select class="uimi-select" aria-label="Dropdown">
+              <span class="uimi-label">Error · Small</span>
+              <input class="uimi-input uimi-input--sm uimi-input--error" type="text" value="INV" />
+              <span class="uimi-field-msg uimi-field-msg--error">This field needs a valid value.</span>
+            </label>
+            <label class="uimi-field uimi-col-6">
+              <span class="uimi-label">Dropdown · Mid</span>
+              <select class="uimi-select uimi-select--md" aria-label="Dropdown mid">
                 <option>Option 1</option>
                 <option selected>Option 2</option>
                 <option>Option 3</option>
               </select>
             </label>
             <label class="uimi-field uimi-col-6">
-              <span class="uimi-label">Date</span>
+              <span class="uimi-label">Dropdown · Small</span>
+              <select class="uimi-select uimi-select--sm" aria-label="Dropdown small">
+                <option>Option 1</option>
+                <option selected>Option 2</option>
+                <option>Option 3</option>
+              </select>
+            </label>
+            <label class="uimi-field uimi-col-6">
+              <span class="uimi-label">Date · Mid</span>
               <div class="uimi-datepicker" data-uimi-datepicker>
-                <input class="uimi-input" type="text" readonly value="16 Sep 2026" aria-haspopup="dialog" aria-label="Date" />
+                <input class="uimi-input uimi-input--md" type="text" readonly value="16 Sep 2026" aria-haspopup="dialog" aria-label="Date mid" />
                 <button class="uimi-datepicker__btn" type="button" aria-label="Open calendar">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
                 </button>
                 <div class="uimi-calendar" hidden role="dialog" aria-label="Date"></div>
               </div>
             </label>
-            <div class="uimi-field uimi-col-12">
-              <span class="uimi-label">Day, month, year</span>
+            <label class="uimi-field uimi-col-6">
+              <span class="uimi-label">Date · Small</span>
+              <div class="uimi-datepicker" data-uimi-datepicker>
+                <input class="uimi-input uimi-input--sm" type="text" readonly value="16 Sep 2026" aria-haspopup="dialog" aria-label="Date small" />
+                <button class="uimi-datepicker__btn" type="button" aria-label="Open calendar">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
+                </button>
+                <div class="uimi-calendar" hidden role="dialog" aria-label="Date"></div>
+              </div>
+            </label>
+            <div class="uimi-field uimi-col-6">
+              <span class="uimi-label">Day, month, year · Mid</span>
               <div class="uimi-dateparts" data-uimi-dateparts data-value="16 Sep 2026">
-                <select class="uimi-select" data-part="day" aria-label="Day"></select>
-                <select class="uimi-select" data-part="month" aria-label="Month"></select>
-                <select class="uimi-select" data-part="year" aria-label="Year"></select>
+                <select class="uimi-select uimi-select--md" data-part="day" aria-label="Day mid"></select>
+                <select class="uimi-select uimi-select--md" data-part="month" aria-label="Month mid"></select>
+                <select class="uimi-select uimi-select--md" data-part="year" aria-label="Year mid"></select>
               </div>
             </div>
-            <label class="uimi-field uimi-col-12">
-              <span class="uimi-label">Textarea</span>
-              <textarea class="uimi-textarea" placeholder="Longer text"></textarea>
+            <div class="uimi-field uimi-col-6">
+              <span class="uimi-label">Day, month, year · Small</span>
+              <div class="uimi-dateparts" data-uimi-dateparts data-value="16 Sep 2026">
+                <select class="uimi-select uimi-select--sm" data-part="day" aria-label="Day small"></select>
+                <select class="uimi-select uimi-select--sm" data-part="month" aria-label="Month small"></select>
+                <select class="uimi-select uimi-select--sm" data-part="year" aria-label="Year small"></select>
+              </div>
+            </div>
+            <label class="uimi-field uimi-col-6">
+              <span class="uimi-label">Textarea · Mid</span>
+              <textarea class="uimi-textarea uimi-textarea--md" placeholder="Longer text"></textarea>
             </label>
+            <label class="uimi-field uimi-col-6">
+              <span class="uimi-label">Textarea · Small</span>
+              <textarea class="uimi-textarea uimi-textarea--sm" placeholder="Longer text"></textarea>
+            </label>
+            <div class="uimi-field uimi-col-6">
+              <span class="uimi-label">With button · Mid</span>
+              <div class="uimi-cluster">
+                <input class="uimi-input uimi-input--md" type="text" value="INV-2400" style="flex:1;min-width:0" />
+                <button class="uimi-btn uimi-btn--primary uimi-btn--md" type="button">Save</button>
+              </div>
+            </div>
+            <div class="uimi-field uimi-col-6">
+              <span class="uimi-label">With button · Small</span>
+              <div class="uimi-cluster">
+                <input class="uimi-input uimi-input--sm" type="text" value="INV-2400" style="flex:1;min-width:0" />
+                <button class="uimi-btn uimi-btn--primary uimi-btn--sm" type="button">Save</button>
+              </div>
+            </div>
+            <div class="uimi-field uimi-col-6">
+              <span class="uimi-label">Search · Mid</span>
+              <label class="uimi-search uimi-search--md" style="max-width:none;flex:1">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+                <input placeholder="Search..." />
+              </label>
+            </div>
+            <div class="uimi-field uimi-col-6">
+              <span class="uimi-label">Search · Small</span>
+              <label class="uimi-search uimi-search--sm" style="max-width:none;flex:1">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+                <input placeholder="Search..." />
+              </label>
+            </div>
+            <div class="uimi-field uimi-col-6">
+              <span class="uimi-label">Checkbox · Mid</span>
+              <div class="uimi-choice-row">
+                <label class="uimi-check"><input type="checkbox" checked /> Invoices</label>
+                <label class="uimi-check"><input type="checkbox" /> Reports</label>
+              </div>
+            </div>
+            <div class="uimi-field uimi-col-6">
+              <span class="uimi-label">Checkbox · Small</span>
+              <div class="uimi-choice-row">
+                <label class="uimi-check uimi-check--sm"><input type="checkbox" checked /> Invoices</label>
+                <label class="uimi-check uimi-check--sm"><input type="checkbox" /> Reports</label>
+              </div>
+            </div>
+            <div class="uimi-field uimi-col-6">
+              <span class="uimi-label">Radio · Mid</span>
+              <div class="uimi-choice-row" role="radiogroup" aria-label="Plan mid">
+                <label class="uimi-radio"><input type="radio" name="plan-md" value="monthly" checked /> Monthly</label>
+                <label class="uimi-radio"><input type="radio" name="plan-md" value="yearly" /> Yearly</label>
+              </div>
+            </div>
+            <div class="uimi-field uimi-col-6">
+              <span class="uimi-label">Radio · Small</span>
+              <div class="uimi-choice-row" role="radiogroup" aria-label="Plan small">
+                <label class="uimi-radio uimi-radio--sm"><input type="radio" name="plan-sm" value="monthly" checked /> Monthly</label>
+                <label class="uimi-radio uimi-radio--sm"><input type="radio" name="plan-sm" value="yearly" /> Yearly</label>
+              </div>
+            </div>
+            <div class="uimi-field uimi-col-6">
+              <span class="uimi-label">Switch · Mid</span>
+              <div class="uimi-choice-row">
+                <label class="uimi-switch-row">
+                  <button class="uimi-switch" type="button" role="switch" aria-checked="true" aria-label="Email alerts"></button>
+                  Email alerts
+                </label>
+                <label class="uimi-switch-row">
+                  <button class="uimi-switch" type="button" role="switch" aria-checked="false" aria-label="SMS alerts"></button>
+                  SMS alerts
+                </label>
+              </div>
+            </div>
+            <div class="uimi-field uimi-col-6">
+              <span class="uimi-label">Switch · Small</span>
+              <div class="uimi-choice-row">
+                <label class="uimi-switch-row">
+                  <button class="uimi-switch uimi-switch--sm" type="button" role="switch" aria-checked="true" aria-label="Email alerts small"></button>
+                  Email alerts
+                </label>
+                <label class="uimi-switch-row">
+                  <button class="uimi-switch uimi-switch--sm" type="button" role="switch" aria-checked="false" aria-label="SMS alerts small"></button>
+                  SMS alerts
+                </label>
+              </div>
+            </div>
+            <div class="uimi-field uimi-col-6">
+              <span class="uimi-label">Toggle · Mid</span>
+              <div class="uimi-toggle" role="group" aria-label="View mid" data-uimi-toggle>
+                <button class="uimi-toggle__opt" type="button" aria-pressed="true">List</button>
+                <button class="uimi-toggle__opt" type="button" aria-pressed="false">Board</button>
+                <button class="uimi-toggle__opt" type="button" aria-pressed="false">Map</button>
+              </div>
+            </div>
+            <div class="uimi-field uimi-col-6">
+              <span class="uimi-label">Toggle · Small</span>
+              <div class="uimi-toggle uimi-toggle--sm" role="group" aria-label="View small" data-uimi-toggle>
+                <button class="uimi-toggle__opt" type="button" aria-pressed="true">List</button>
+                <button class="uimi-toggle__opt" type="button" aria-pressed="false">Board</button>
+                <button class="uimi-toggle__opt" type="button" aria-pressed="false">Map</button>
+              </div>
+            </div>
             <div class="uimi-field uimi-col-6">
               <span class="uimi-label">Calendar</span>
               <div class="uimi-calendar uimi-calendar--inline" data-uimi-calendar></div>
@@ -1629,8 +1915,7 @@
         <section class="uimi-page" data-uimi-page="settings" hidden>
         <section class="uimi-grid">
           <article class="uimi-card uimi-col-12">
-            <p class="uimi-kicker" style="color:var(--uimi-primary)">Fonts</p>
-            <h2 class="uimi-display" style="font-size:22px;color:var(--uimi-ink)">Typefaces</h2>
+            <h2 class="uimi-kicker" style="color:var(--uimi-primary)">Typefaces</h2>
             <p class="uimi-muted">Inter, Cooper Hewitt, and Poppins (OFL) for UI and headings. Body stays thin; headings use semibold weights.</p>
             <div class="uimi-font-choices" role="listbox" aria-label="Typeface">
               <button class="uimi-font-choice" type="button" role="option" data-uimi-font-choice="inter" aria-selected="true" aria-pressed="true">
@@ -1657,6 +1942,6 @@
       <svg class="uimi-copy-fab__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
       <svg class="uimi-copy-fab__done" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7"/></svg>
     </button>
-    <script src="uimi.js?v=studio42"></script>
+    <script src="uimi.js?v=studio65"></script>
   </body>
 </html>
