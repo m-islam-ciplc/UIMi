@@ -177,30 +177,19 @@
   };
   writeSession(readSession(), localStorage.getItem(sessionKey) === "in");
 
-  const pages = ["login-1", "login-2", "dashboard-1", "dashboard-2", "dashboard-3", "buttons", "cards", "tables", "notifications", "modals", "badges", "charts", "forms", "tabs", "settings"];
-  const loginPages = ["login-1", "login-2"];
+  const pages = ["login-a", "login-b", "dashboard-a", "dashboard-b", "dashboard-c", "heading-a", "heading-b", "heading-c", "banner-a", "buttons", "cards", "tables", "notifications", "modals", "badges", "charts", "forms", "tabs", "settings"];
+  const loginPages = ["login-a", "login-b"];
   const workspacePages = pages.filter((id) => !loginPages.includes(id));
-  const pageAliases = {
-    login: "login-1",
-    signin: "login-1",
-    auth: "login-1",
-    dashboard: "dashboard-1",
-    accounts: "tables",
-    kit: "settings",
-    use: "dashboard-1",
-    usage: "dashboard-1",
-    top: "dashboard-1",
-    buttons: "buttons",
-    "buttons-1": "buttons",
-    "buttons-2": "buttons",
-    "buttons-3": "buttons",
-  };
   const pageLabels = {
-    "login-1": "Login 1",
-    "login-2": "Login 2",
-    "dashboard-1": "Dashboard 1",
-    "dashboard-2": "Dashboard 2",
-    "dashboard-3": "Dashboard 3",
+    "login-a": "Login A",
+    "login-b": "Login B",
+    "dashboard-a": "Dashboard A",
+    "dashboard-b": "Dashboard B",
+    "dashboard-c": "Dashboard C",
+    "heading-a": "Heading A",
+    "heading-b": "Heading B",
+    "heading-c": "Heading C",
+    "banner-a": "Banner A",
     buttons: "Buttons",
     cards: "Cards",
     tables: "Tables",
@@ -214,10 +203,9 @@
   };
   const pageFromHash = () => {
     const signedIn = readSession();
-    const raw = (location.hash || (signedIn ? "#dashboard-1" : "#login-1")).replace("#", "");
-    const id = pageAliases[raw] || raw;
-    if (!signedIn) return loginPages.includes(id) ? id : "login-1";
-    return pages.includes(id) ? id : "dashboard-1";
+    const id = (location.hash || (signedIn ? "#dashboard-a" : "#login-a")).replace("#", "");
+    if (!signedIn) return loginPages.includes(id) ? id : "login-a";
+    return pages.includes(id) ? id : "dashboard-a";
   };
 
   const closeNotify = () => {
@@ -263,7 +251,7 @@
     window.scrollTo(0, 0);
     document.title = pageLabels[next] || "Console";
     document.querySelectorAll("[data-uimi-copy-page]").forEach((button) => {
-      button.hidden = !(loginPages.includes(next) || next.startsWith("dashboard-"));
+      button.hidden = !(loginPages.includes(next) || next.startsWith("dashboard-") || next.startsWith("heading-") || next.startsWith("banner-"));
     });
   };
 
@@ -277,8 +265,7 @@
 
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener("click", (event) => {
-      const raw = (link.getAttribute("href") || "").replace("#", "");
-      const page = pageAliases[raw] || raw;
+      const page = (link.getAttribute("href") || "").replace("#", "");
       if (!pages.includes(page)) return;
       event.preventDefault();
       app?.classList.remove("is-open");
@@ -317,7 +304,7 @@
       const remember = data.get("remember") === "on";
       setLoginMsg("");
       writeSession(true, remember);
-      location.hash = "dashboard-1";
+      location.hash = "dashboard-a";
     });
     loginForm.querySelector("[data-uimi-forgot]")?.addEventListener("click", () => {
       setLoginMsg("Ask your admin to reset it.", true);
@@ -326,7 +313,7 @@
   document.querySelectorAll("[data-uimi-sign-out]").forEach((button) => {
     button.addEventListener("click", () => {
       writeSession(false);
-      location.hash = "login-1";
+      location.hash = "login-a";
     });
   });
 
@@ -869,7 +856,7 @@
       const pick = livePick();
       if (pick) return wrapSetup(sampleMarkup(pick));
       const page = document.querySelector(".uimi-page:not([hidden])")?.getAttribute("data-uimi-page") || "";
-      if (loginPages.includes(page) || page.startsWith("dashboard-")) return wrapSetup(currentPageMarkup());
+      if (loginPages.includes(page) || page.startsWith("dashboard-") || page.startsWith("heading-") || page.startsWith("banner-")) return wrapSetup(currentPageMarkup());
       return wrapSetup(pageButton());
     };
 
@@ -1174,42 +1161,64 @@
       [".uimi-main", "shell-main"],
       [".uimi-body", "shell-body"],
 
-      ['[data-uimi-page="login-1"] .uimi-auth--split', "login1-shell"],
-      ['[data-uimi-page="login-1"] .uimi-auth-brand', "login1-brand"],
-      ['[data-uimi-page="login-1"] .uimi-auth-slant', "login1-brand"],
-      ['[data-uimi-page="login-1"] .uimi-auth-card', "login1-card"],
-      ['[data-uimi-page="login-1"] .uimi-auth-card .uimi-kicker', "login1-card-kicker"],
-      ['[data-uimi-page="login-1"] .uimi-auth-card .uimi-display', "login1-card-title"],
-      ['[data-uimi-page="login-1"] .uimi-auth-card .uimi-label', "login1-card-label"],
-      ['[data-uimi-page="login-1"] .uimi-auth-card .uimi-input', "login1-card-input"],
-      ['[data-uimi-page="login-1"] .uimi-auth-card .uimi-btn', "login1-card-btn"],
-      ['[data-uimi-page="login-1"] .uimi-auth-card .uimi-link', "login1-card-link"],
-      ['[data-uimi-page="login-1"] .uimi-auth-brand .uimi-display', "login1-brand-title"],
-      ['[data-uimi-page="login-1"] .uimi-auth-brand .uimi-kicker', "login1-brand-kicker"],
+      ['[data-uimi-page="login-a"] .uimi-auth--split', "logina-shell"],
+      ['[data-uimi-page="login-a"] .uimi-auth-brand', "logina-brand"],
+      ['[data-uimi-page="login-a"] .uimi-auth-slant', "logina-brand"],
+      ['[data-uimi-page="login-a"] .uimi-auth-card', "logina-card"],
+      ['[data-uimi-page="login-a"] .uimi-auth-card .uimi-kicker', "logina-card-kicker"],
+      ['[data-uimi-page="login-a"] .uimi-auth-card .uimi-display', "logina-card-title"],
+      ['[data-uimi-page="login-a"] .uimi-auth-card .uimi-label', "logina-card-label"],
+      ['[data-uimi-page="login-a"] .uimi-auth-card .uimi-input', "logina-card-input"],
+      ['[data-uimi-page="login-a"] .uimi-auth-card .uimi-btn', "logina-card-btn"],
+      ['[data-uimi-page="login-a"] .uimi-auth-card .uimi-link', "logina-card-link"],
+      ['[data-uimi-page="login-a"] .uimi-auth-brand .uimi-display', "logina-brand-title"],
+      ['[data-uimi-page="login-a"] .uimi-auth-brand .uimi-kicker', "logina-brand-kicker"],
 
-      ['[data-uimi-page="login-2"] .uimi-auth--center', "login2-shell"],
-      ['[data-uimi-page="login-2"] .uimi-auth-card', "login2-card"],
-      ['[data-uimi-page="login-2"] .uimi-auth-card .uimi-kicker', "login2-card-kicker"],
-      ['[data-uimi-page="login-2"] .uimi-auth-card .uimi-display', "login2-card-title"],
-      ['[data-uimi-page="login-2"] .uimi-auth-card .uimi-label', "login2-card-label"],
-      ['[data-uimi-page="login-2"] .uimi-auth-card .uimi-input', "login2-card-input"],
-      ['[data-uimi-page="login-2"] .uimi-auth-card .uimi-btn', "login2-card-btn"],
-      ['[data-uimi-page="login-2"] .uimi-auth-card .uimi-link', "login2-card-link"],
+      ['[data-uimi-page="login-b"] .uimi-auth--center', "loginb-shell"],
+      ['[data-uimi-page="login-b"] .uimi-auth-card', "loginb-card"],
+      ['[data-uimi-page="login-b"] .uimi-auth-card .uimi-kicker', "loginb-card-kicker"],
+      ['[data-uimi-page="login-b"] .uimi-auth-card .uimi-display', "loginb-card-title"],
+      ['[data-uimi-page="login-b"] .uimi-auth-card .uimi-label', "loginb-card-label"],
+      ['[data-uimi-page="login-b"] .uimi-auth-card .uimi-input', "loginb-card-input"],
+      ['[data-uimi-page="login-b"] .uimi-auth-card .uimi-btn', "loginb-card-btn"],
+      ['[data-uimi-page="login-b"] .uimi-auth-card .uimi-link', "loginb-card-link"],
 
-      ['[data-uimi-page="dashboard-1"]', "dash1-page"],
-      ['[data-uimi-page="dashboard-1"] .uimi-banner', "dash1-banner"],
-      ['[data-uimi-page="dashboard-1"] .uimi-card', "dash1-card"],
-      ['[data-uimi-page="dashboard-1"] .uimi-btn', "dash1-btn"],
-      ['[data-uimi-page="dashboard-1"] .uimi-stat', "dash1-stat"],
-      ['[data-uimi-page="dashboard-2"]', "dash2-page"],
-      ['[data-uimi-page="dashboard-2"] .uimi-page-head', "dash2-head"],
-      ['[data-uimi-page="dashboard-2"] .uimi-card', "dash2-card"],
-      ['[data-uimi-page="dashboard-2"] .uimi-btn', "dash2-btn"],
-      ['[data-uimi-page="dashboard-3"]', "dash3-page"],
-      ['[data-uimi-page="dashboard-3"] .uimi-page-head', "dash3-head"],
-      ['[data-uimi-page="dashboard-3"] .uimi-card', "dash3-card"],
-      ['[data-uimi-page="dashboard-3"] .uimi-btn', "dash3-btn"],
+      ['[data-uimi-page="dashboard-a"]', "dasha-page"],
+      ['[data-uimi-page="dashboard-a"] .uimi-banner', "dasha-banner"],
+      ['[data-uimi-page="dashboard-a"] .uimi-card', "dasha-card"],
+      ['[data-uimi-page="dashboard-a"] .uimi-btn', "dasha-btn"],
+      ['[data-uimi-page="dashboard-a"] .uimi-stat', "dasha-stat"],
+      ['[data-uimi-page="dashboard-b"]', "dashb-page"],
+      ['[data-uimi-page="dashboard-b"] .uimi-page-head', "dashb-head"],
+      ['[data-uimi-page="dashboard-b"] .uimi-card', "dashb-card"],
+      ['[data-uimi-page="dashboard-b"] .uimi-btn', "dashb-btn"],
+      ['[data-uimi-page="dashboard-c"]', "dashc-page"],
+      ['[data-uimi-page="dashboard-c"] .uimi-page-head', "dashc-head"],
+      ['[data-uimi-page="dashboard-c"] .uimi-card', "dashc-card"],
+      ['[data-uimi-page="dashboard-c"] .uimi-btn', "dashc-btn"],
 
+      ['[data-uimi-page="heading-a"] [data-uimi-demo="a1"].uimi-page-head', "headinga1-head"],
+      ['[data-uimi-page="heading-a"] [data-uimi-demo="a1"].uimi-card', "headinga1-card"],
+      ['[data-uimi-page="heading-a"] [data-uimi-demo="a1"] .uimi-btn', "headinga1-btn"],
+      ['[data-uimi-page="heading-a"] [data-uimi-demo="a2"].uimi-page-head', "headinga2-head"],
+      ['[data-uimi-page="heading-a"] [data-uimi-demo="a2"].uimi-card', "headinga2-card"],
+      ['[data-uimi-page="heading-a"] [data-uimi-demo="a2"] .uimi-btn', "headinga2-btn"],
+      ['[data-uimi-page="heading-b"] [data-uimi-demo="b1"].uimi-page-head', "headingb1-head"],
+      ['[data-uimi-page="heading-b"] [data-uimi-demo="b1"].uimi-card', "headingb1-card"],
+      ['[data-uimi-page="heading-b"] [data-uimi-demo="b1"] .uimi-btn', "headingb1-btn"],
+      ['[data-uimi-page="heading-b"] [data-uimi-demo="b2"].uimi-page-head', "headingb2-head"],
+      ['[data-uimi-page="heading-b"] [data-uimi-demo="b2"].uimi-card', "headingb2-card"],
+      ['[data-uimi-page="heading-b"] [data-uimi-demo="b2"] .uimi-btn', "headingb2-btn"],
+      ['[data-uimi-page="heading-c"] [data-uimi-demo="c1"].uimi-page-head', "headingc1-head"],
+      ['[data-uimi-page="heading-c"] [data-uimi-demo="c1"].uimi-card', "headingc1-card"],
+      ['[data-uimi-page="heading-c"] [data-uimi-demo="c1"] .uimi-btn', "headingc1-btn"],
+      ['[data-uimi-page="heading-c"] [data-uimi-demo="c2"].uimi-page-head', "headingc2-head"],
+      ['[data-uimi-page="heading-c"] [data-uimi-demo="c2"].uimi-card', "headingc2-card"],
+      ['[data-uimi-page="heading-c"] [data-uimi-demo="c2"] .uimi-btn', "headingc2-btn"],
+
+      ['[data-uimi-page="banner-a"] .uimi-banner', "bannera-banner"],
+      ['[data-uimi-page="banner-a"] .uimi-card', "bannera-card"],
+      ['[data-uimi-page="banner-a"] .uimi-btn', "bannera-btn"],
       ['[data-uimi-page^="buttons"] .uimi-card', "buttons-card"],
       ['[data-uimi-page^="buttons"] .uimi-btn--primary', "buttons-primary"],
       ['[data-uimi-page^="buttons"] .uimi-btn--ghost', "buttons-ghost"],
@@ -1239,45 +1248,45 @@
     ];
 
     const LOGIN1_LOCK_MAP = {
-      "login2-shell": "login1-shell",
-      "login2-card": "login1-card",
-      "login2-card-kicker": "login1-card-kicker",
-      "login2-card-title": "login1-card-title",
-      "login2-card-label": "login1-card-label",
-      "login2-card-input": "login1-card-input",
-      "login2-card-btn": "login1-card-btn",
-      "login2-card-link": "login1-card-link",
-      "dash1-page": "login1-shell",
-      "dash1-banner": "login1-brand",
-      "dash1-card": "login1-card",
-      "dash1-btn": "login1-card-btn",
-      "dash2-page": "login1-card",
-      "dash2-head": "login1-card",
-      "dash2-card": "login1-card",
-      "dash2-btn": "login1-card-btn",
-      "dash3-page": "login1-brand",
-      "dash3-head": "login1-card",
-      "dash3-card": "login1-card",
-      "dash3-btn": "login1-card-btn",
-      "buttons-card": "login1-card",
-      "buttons-primary": "login1-card-btn",
-      "cards-card": "login1-card",
-      "cards-note": "login1-brand",
-      "tables-card": "login1-card",
-      "charts-card": "login1-card",
-      "notify-card": "login1-card",
-      "badges-card": "login1-card",
-      "forms-card": "login1-card",
-      "forms-input": "login1-card-input",
-      "tabs-card": "login1-card",
-      "settings-card": "login1-card",
-      "btn-primary": "login1-card-btn",
-      "card": "login1-card",
-      "note": "login1-brand",
-      "banner": "login1-brand",
-      "input": "login1-card-input",
-      "shell-sidebar": "login1-brand",
-      "shell-navbar": "login1-brand",
+      "loginb-shell": "logina-shell",
+      "loginb-card": "logina-card",
+      "loginb-card-kicker": "logina-card-kicker",
+      "loginb-card-title": "logina-card-title",
+      "loginb-card-label": "logina-card-label",
+      "loginb-card-input": "logina-card-input",
+      "loginb-card-btn": "logina-card-btn",
+      "loginb-card-link": "logina-card-link",
+      "dasha-page": "logina-shell",
+      "dasha-banner": "logina-brand",
+      "dasha-card": "logina-card",
+      "dasha-btn": "logina-card-btn",
+      "dashb-page": "logina-card",
+      "dashb-head": "logina-card",
+      "dashb-card": "logina-card",
+      "dashb-btn": "logina-card-btn",
+      "dashc-page": "logina-brand",
+      "dashc-head": "logina-card",
+      "dashc-card": "logina-card",
+      "dashc-btn": "logina-card-btn",
+      "buttons-card": "logina-card",
+      "buttons-primary": "logina-card-btn",
+      "cards-card": "logina-card",
+      "cards-note": "logina-brand",
+      "tables-card": "logina-card",
+      "charts-card": "logina-card",
+      "notify-card": "logina-card",
+      "badges-card": "logina-card",
+      "forms-card": "logina-card",
+      "forms-input": "logina-card-input",
+      "tabs-card": "logina-card",
+      "settings-card": "logina-card",
+      "btn-primary": "logina-card-btn",
+      "card": "logina-card",
+      "note": "logina-brand",
+      "banner": "logina-brand",
+      "input": "logina-card-input",
+      "shell-sidebar": "logina-brand",
+      "shell-navbar": "logina-brand",
     };
 
     const hexToRgb = (hex) => {
@@ -1316,7 +1325,7 @@
     const uniqueLogin1Colors = (map) => {
       const colors = [];
       Object.entries(map || {}).forEach(([id, styles]) => {
-        if (!id.startsWith("login1-")) return;
+        if (!id.startsWith("logina-")) return;
         Object.values(styles || {}).forEach((value) => {
           if (!value || value === "transparent") return;
           if (!colors.includes(value)) colors.push(value);
@@ -1344,8 +1353,8 @@
     const lockFromLogin1 = () => {
       const source = clonePaintMap(paintIsDirty() ? paintMap : paintSaved);
       const loginColors = uniqueLogin1Colors(source);
-      if (!Object.keys(source).some((id) => id.startsWith("login1-"))) {
-        window.alert("Paint and Save Login 1 first, then lock.");
+      if (!Object.keys(source).some((id) => id.startsWith("logina-"))) {
+        window.alert("Paint and Save Login A first, then lock.");
         return false;
       }
       pushPaintHistory();
@@ -1356,33 +1365,33 @@
         next[targetId] = styleFromSource(from, loginColors, index);
       });
       // Shared shell uses brand/chrome from login1 when present.
-      if (source["login1-brand"]) next["shell-sidebar"] = { ...source["login1-brand"] };
-      if (source["login1-brand"]) next["shell-navbar"] = { ...source["login1-brand"] };
-      if (source["login1-card"]) next["shell-topbar"] = { ...source["login1-card"] };
-      if (source["login1-shell"] && source["login1-card"]) {
+      if (source["logina-brand"]) next["shell-sidebar"] = { ...source["logina-brand"] };
+      if (source["logina-brand"]) next["shell-navbar"] = { ...source["logina-brand"] };
+      if (source["logina-card"]) next["shell-topbar"] = { ...source["logina-card"] };
+      if (source["logina-shell"] && source["logina-card"]) {
         const mainBg = mixHex(
-          source["login1-shell"].background || source["login1-card"].background,
-          source["login1-card"].background || "#ffffff",
+          source["logina-shell"].background || source["logina-card"].background,
+          source["logina-card"].background || "#ffffff",
           0.55
         );
         next["shell-main"] = { background: mainBg };
         // Each dashboard keeps its own page fill (lock seeds them; paint can diverge)
-        if (!next["dash1-page"]?.background) next["dash1-page"] = { background: mainBg };
-        if (!next["dash2-page"]?.background) {
-          next["dash2-page"] = {
-            background: mixHex(mainBg, source["login1-card"].background || "#ffffff", 0.35),
+        if (!next["dasha-page"]?.background) next["dasha-page"] = { background: mainBg };
+        if (!next["dashb-page"]?.background) {
+          next["dashb-page"] = {
+            background: mixHex(mainBg, source["logina-card"].background || "#ffffff", 0.35),
           };
         }
-        if (!next["dash3-page"]?.background) {
-          next["dash3-page"] = {
-            background: mixHex(mainBg, source["login1-brand"]?.background || mainBg, 0.25),
+        if (!next["dashc-page"]?.background) {
+          next["dashc-page"] = {
+            background: mixHex(mainBg, source["logina-brand"]?.background || mainBg, 0.25),
           };
         }
       }
       paintMap = next;
       renderPaintSheet();
       window.__UIMI_PAINT_LOCK__ = {
-        from: "login-1",
+        from: "login-a",
         colors: loginColors,
         map: clonePaintMap(paintMap),
       };

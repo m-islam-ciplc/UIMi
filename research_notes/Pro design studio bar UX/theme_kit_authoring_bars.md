@@ -22,7 +22,7 @@ Professional kits put **theme/mode controls in chrome outside the preview canvas
 ### Inferences
 - Dominant pattern: **chrome around canvas** (toolbar / aside / docs header / plugin) vs **attributes/providers on preview root**. UIMi’s `.uimi-studio` aside matches Storybook/Atlassian “outside the story” placement better than DaisyUI’s optional in-canvas theme-controller.
 - For UIMi: keep palette/font/shell/glass **selects in the studio bar**; apply results only as `data-uimi-*` on `<html>` (and `.uimi-glass` on surfaces). Never nest the studio bar inside copied page markup.
-- Catalog navigation (Login 1/2, Dashboard 1–3) is a second chrome layer—analogous to Storybook’s sidebar story tree—also non-product.
+- Catalog navigation (Login A/B, Dashboard A–C) is a second chrome layer—analogous to Storybook’s sidebar story tree—also non-product.
 
 ### Gaps
 - No single public spec was found documenting exact pixel layout of shadcn.com/themes or Radix Themes Playground chrome (aside vs floating panel); descriptions rely on docs copy and community write-ups rather than a layout API doc.
@@ -111,6 +111,6 @@ Explicit markers are the reliable pattern: Storybook **tags** (`autodocs` + `!de
 | Paint / Move / Glass gear·modal | No — authoring | Storybook toolbar/addons; Tokens Studio plugin; MUI docs-only density theme |
 | Usage HTML/React/Vue/Svelte | No — authoring export dialect | shadcn Copy CSS / CLI presets; Storybook Source panels |
 | Copy FAB / snippets | No — authoring | shadcn Copy code; DaisyUI generator copy; Storybook copyable Source |
-| Catalog nav (Login 1/2…) | No — catalog chrome | Storybook sidebar story tree |
+| Catalog nav (Login A/B…) | No — catalog chrome | Storybook sidebar story tree |
 
 **Control UI organization pattern to emulate:** one studio/toolbar row of **orthogonal selects** (theme · type · density/shell · appearance/glass) + a clearly separated **export/tools** cluster; apply state to preview root attributes; strip tools on export.

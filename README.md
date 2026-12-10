@@ -17,7 +17,7 @@ Open `index.html` to preview the catalog. That page is a **design playground**, 
    - `uimi.js` only if you need catalog behaviors (tabs, charts, datepicker, notify, etc.)
 2. Set theme attributes on `<html>`.
 3. Build with UIMi classes (`uimi-btn`, `uimi-card`, …).
-4. Take **one** layout variant from the catalog (e.g. Login 1 **or** Login 2) — not every demo.
+4. Take **one** layout variant from the catalog (e.g. Login A **or** Login B) — not every demo.
 5. Replace the UIMi brand and demo copy with your product.
 
 ### Minimal HTML
@@ -112,8 +112,10 @@ The catalog shows options side by side. Ship **one** of each family you need.
 
 | Need | Options | Default if undecided |
 | --- | --- | --- |
-| Login | `login-1`, `login-2` | `login-1` |
-| Dashboard | `dashboard-1` … `dashboard-3` | `dashboard-1` |
+| Login | `login-a`, `login-b` | `login-a` |
+| Dashboard | `dashboard-a` … `dashboard-c` | `dashboard-a` |
+| Heading | `heading-a` … `heading-c` (each A1/A2 style pair) | `heading-a` (A1) |
+| Banner | `banner-a` | `banner-a` |
 | Buttons | rounded / square / pill / oval | rounded |
 | Tables | plain wrap · freeze-head · freeze-col · both | plain wrap |
 
@@ -193,16 +195,23 @@ More patterns (forms, tabs, charts, alerts, pagination) live in `index.html` and
 
 | Nav | Pages |
 | --- | --- |
-| Login | `#login-1`, `#login-2` |
-| Dashboard | `#dashboard-1`, `#dashboard-2`, `#dashboard-3` |
+| Login | `#login-a`, `#login-b` |
+| Dashboard | `#dashboard-a`, `#dashboard-b`, `#dashboard-c` |
+| Heading | `#heading-a` … `#heading-c` |
+| Banner | `#banner-a` |
 | Settings | `#settings` |
 | Components | `#buttons`, `#cards`, `#tables`, `#charts`, `#notifications`, `#modals`, `#badges`, `#forms`, `#tabs` |
 
-- Login 1 — split brand + form (`uimi-auth--split uimi-auth--slant` + `<span class="uimi-auth-slant">`; glass off keeps the `/` wedge)  
-- Login 2 — centered card (`.uimi-auth--center` + `.uimi-auth-card` only — no `.uimi-card`)  
-- Dashboard 1 — hero + stats/charts  
-- Dashboard 2 — title + stats, no hero  
-- Dashboard 3 — work queue table + activity  
+- Login A — split brand + form (`uimi-auth--split uimi-auth--slant` + `<span class="uimi-auth-slant">`; glass off keeps the `/` wedge)  
+- Login B — centered card (`.uimi-auth--center` + `.uimi-auth-card` only — no `.uimi-card`)  
+- Dashboard A — hero + stats/charts  
+- Dashboard B — title + stats, no hero  
+- Dashboard C — work queue table + activity  
+- Heading A — shade; two sections: A1 UPPERCASE · A2 Title Case (pick one)
+- Heading B — plain; two sections: B1 UPPERCASE · B2 Title Case (pick one)
+- Heading C — gradient underline; two sections: C1 UPPERCASE · C2 Title Case (pick one)
+- Banner A — `.uimi-banner` chrome surface + content (not a heading variant)  
+
 
 ---
 

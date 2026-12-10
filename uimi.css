@@ -465,7 +465,8 @@
   --uimi-shadow-icon: 0 2px 6px color-mix(in srgb, #023047 14%, transparent);
   --uimi-tint: #ffcdb2;
   --uimi-tint-line: #b5838d;
-  --uimi-chrome: #023047;
+  /* Chrome follows dusty-rose brand (was cool navy #023047 — read as off-theme next to rose UI) */
+  --uimi-chrome: #6b4550;
   --uimi-chrome-ink: #fff8f0;
   --uimi-chrome-muted: color-mix(in srgb, #fff8f0 72%, transparent);
   --uimi-chrome-soft: color-mix(in srgb, #fff8f0 55%, transparent);
@@ -473,7 +474,7 @@
   --uimi-chrome-dim: color-mix(in srgb, #fff8f0 62%, transparent);
   --uimi-chrome-line: color-mix(in srgb, #fff8f0 16%, transparent);
   --uimi-chrome-hover: #fff8f0;
-  --uimi-chrome-hover-bg: color-mix(in srgb, #fff8f0 12%, transparent);
+  --uimi-chrome-hover-bg: color-mix(in srgb, #b5838d 22%, transparent);
   --uimi-chrome-field: color-mix(in srgb, #fff8f0 10%, transparent);
   --uimi-chrome-field-line: color-mix(in srgb, #fff8f0 16%, transparent);
   --uimi-navy-ink: #fff8f0;
@@ -1876,6 +1877,7 @@ html[data-uimi-glass="on"] .uimi-auth--split.uimi-auth--slant .uimi-auth-card {
   grid-area: side;
   position: sticky;
   top: 0;
+  z-index: 2;
   height: 100vh;
   display: flex;
   flex-direction: column;
@@ -2124,11 +2126,14 @@ html:not([data-uimi-session="in"]) .uimi-signout {
 
 .uimi-main {
   grid-area: main;
+  position: relative;
+  z-index: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 16px;
   padding: 14px 17px 24px;
+  overflow-x: clip;
 }
 
 .uimi-main:has(> [data-uimi-page^="login"]:not([hidden])) {
@@ -2145,9 +2150,9 @@ html:not([data-uimi-session="in"]) .uimi-signout {
   gap: 0;
 }
 
-.uimi-page[data-uimi-page="dashboard-1"],
-.uimi-page[data-uimi-page="dashboard-2"],
-.uimi-page[data-uimi-page="dashboard-3"] {
+.uimi-page[data-uimi-page="dashboard-a"],
+.uimi-page[data-uimi-page="dashboard-b"],
+.uimi-page[data-uimi-page="dashboard-c"] {
   flex: 1;
   margin: -14px -17px -24px;
   padding: 14px 17px 24px;
@@ -2162,26 +2167,77 @@ html:not([data-uimi-session="in"]) .uimi-signout {
   min-width: 0;
 }
 
+/* Page title = one .uimi-kicker only. Do not stack kicker + .uimi-display. */
 .uimi-page-head {
   display: grid;
   gap: 6px;
+  overflow: visible;
 }
 
 .uimi-page-head .uimi-kicker {
   margin: 0;
   color: var(--uimi-primary);
-  font-size: 12px;
-}
-
-.uimi-page-head .uimi-display {
-  font-size: 22px;
-  color: var(--uimi-ink);
+  font-size: 14px;
 }
 
 .uimi-page-head p {
   margin: 0;
   max-width: calc(376px * var(--uimi-phi));
   color: var(--uimi-muted);
+}
+
+/* Heading style: chrome shade — fill starts as navbar color, fades to transparent (6× text width) */
+.uimi-kicker--shade {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 6px 10px;
+  color: var(--uimi-chrome-ink);
+  text-shadow: none;
+  isolation: isolate;
+}
+
+.uimi-kicker--shade::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  box-sizing: border-box;
+  width: 600%;
+  height: 100%;
+  border: 0;
+  border-radius: var(--uimi-radius-sm);
+  background: linear-gradient(90deg, var(--uimi-chrome) 0%, var(--uimi-chrome) 17%, transparent);
+  pointer-events: none;
+}
+
+.uimi-page-head .uimi-kicker--shade {
+  color: var(--uimi-chrome-ink);
+}
+
+/* Heading style: gradient underline — chrome→transparent, 6× text width, below text */
+.uimi-kicker--line {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  padding-bottom: 8px;
+}
+
+.uimi-kicker--line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  box-sizing: border-box;
+  width: 600%;
+  height: 3px;
+  border: 0;
+  border-radius: 1px;
+  background: linear-gradient(90deg, var(--uimi-chrome) 0%, var(--uimi-chrome) 17%, transparent);
+  pointer-events: none;
 }
 
 .uimi-banner > .uimi-kicker {
@@ -2798,11 +2854,19 @@ html.uimi-modal-open {
 .uimi-kicker {
   margin: 0 0 6px;
   font-size: 11px;
-  font-weight: 650;
-  letter-spacing: 2px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--uimi-chrome-dim);
   font-family: var(--uimi-font-display);
+}
+
+/* Title Case — must beat .uimi-kicker uppercase (not a font limit) */
+.uimi-kicker.uimi-kicker--title {
+  text-transform: none;
+  letter-spacing: 0.06em;
+  font-size: 16px;
+  font-weight: 600;
 }
 
 .uimi-display {

@@ -25,7 +25,7 @@
         );
       })();
     </script>
-    <link rel="stylesheet" href="uimi.css?v=studio73" />
+    <link rel="stylesheet" href="uimi.css?v=studio112" />
   </head>
   <body class="uimi-body">
     <!-- AUTHORING ONLY — Design bar / Paint / Move / Glass. Not product UI. Do not copy into apps. -->
@@ -134,7 +134,7 @@
     <!-- CATALOG SHELL — multi-variant nav + kit brand for preview only. Pick one page; do not ship this whole shell. -->
     <div class="uimi-app" data-uimi-kit="catalog">
       <header class="uimi-navbar">
-        <a class="uimi-brand" href="#dashboard" data-uimi-kit="catalog">
+        <a class="uimi-brand" href="#dashboard-a" data-uimi-kit="catalog">
           <span class="uimi-mark uimi-kit-mark" aria-hidden="true"></span>
           <span>
             <strong>UIMi</strong>
@@ -148,8 +148,8 @@
               Login
             </summary>
             <div class="uimi-nav-flyout">
-              <a href="#login-1">Login 1</a>
-              <a href="#login-2">Login 2</a>
+              <a href="#login-a">Login A</a>
+              <a href="#login-b">Login B</a>
             </div>
           </details>
           <details class="uimi-nav-sub">
@@ -158,9 +158,29 @@
               Dashboard
             </summary>
             <div class="uimi-nav-flyout">
-              <a href="#dashboard-1">Dashboard 1</a>
-              <a href="#dashboard-2">Dashboard 2</a>
-              <a href="#dashboard-3">Dashboard 3</a>
+              <a href="#dashboard-a">Dashboard A</a>
+              <a href="#dashboard-b">Dashboard B</a>
+              <a href="#dashboard-c">Dashboard C</a>
+            </div>
+          </details>
+          <details class="uimi-nav-sub">
+            <summary>
+              <svg class="uimi-nav-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h14"/></svg>
+              Heading
+            </summary>
+            <div class="uimi-nav-flyout">
+              <a href="#heading-a">Heading A</a>
+              <a href="#heading-b">Heading B</a>
+              <a href="#heading-c">Heading C</a>
+            </div>
+          </details>
+          <details class="uimi-nav-sub">
+            <summary>
+              <svg class="uimi-nav-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>
+              Banner
+            </summary>
+            <div class="uimi-nav-flyout">
+              <a href="#banner-a">Banner A</a>
             </div>
           </details>
           <a href="#buttons">
@@ -253,7 +273,7 @@
         </div>
       </header>
       <aside class="uimi-sidebar">
-        <a class="uimi-brand" href="#dashboard" data-uimi-kit="catalog">
+        <a class="uimi-brand" href="#dashboard-a" data-uimi-kit="catalog">
           <span class="uimi-mark uimi-kit-mark" aria-hidden="true"></span>
           <span>
             <strong>UIMi</strong>
@@ -264,16 +284,30 @@
           <details class="uimi-nav-group uimi-nav-sub" open>
             <summary>Login</summary>
             <div class="uimi-nav-flyout">
-              <a href="#login-1">Login 1</a>
-              <a href="#login-2">Login 2</a>
+              <a href="#login-a">Login A</a>
+              <a href="#login-b">Login B</a>
             </div>
           </details>
           <details class="uimi-nav-group uimi-nav-sub" open>
             <summary>Dashboard</summary>
             <div class="uimi-nav-flyout">
-              <a class="is-active" href="#dashboard-1">Dashboard 1</a>
-              <a href="#dashboard-2">Dashboard 2</a>
-              <a href="#dashboard-3">Dashboard 3</a>
+              <a class="is-active" href="#dashboard-a">Dashboard A</a>
+              <a href="#dashboard-b">Dashboard B</a>
+              <a href="#dashboard-c">Dashboard C</a>
+            </div>
+          </details>
+          <details class="uimi-nav-group uimi-nav-sub" open>
+            <summary>Heading</summary>
+            <div class="uimi-nav-flyout">
+              <a href="#heading-a">Heading A</a>
+              <a href="#heading-b">Heading B</a>
+              <a href="#heading-c">Heading C</a>
+            </div>
+          </details>
+          <details class="uimi-nav-group uimi-nav-sub" open>
+            <summary>Banner</summary>
+            <div class="uimi-nav-flyout">
+              <a href="#banner-a">Banner A</a>
             </div>
           </details>
           <a href="#settings">Settings</a>
@@ -354,7 +388,7 @@
           </div>
         </header>
 
-        <section class="uimi-page" data-uimi-page="login-1" hidden>
+        <section class="uimi-page" data-uimi-page="login-a" hidden>
           <section class="uimi-auth uimi-auth--split uimi-auth--slant">
             <div class="uimi-auth-brand">
               <span class="uimi-auth-slant" aria-hidden="true"></span>
@@ -386,7 +420,7 @@
           </section>
         </section>
 
-        <section class="uimi-page" data-uimi-page="login-2" hidden>
+        <section class="uimi-page" data-uimi-page="login-b" hidden>
           <section class="uimi-auth uimi-auth--center">
             <form class="uimi-auth-card" data-uimi-login>
               <div class="uimi-auth-card-head">
@@ -414,7 +448,7 @@
           </section>
         </section>
 
-        <section class="uimi-page" data-uimi-page="dashboard-1">
+        <section class="uimi-page" data-uimi-page="dashboard-a">
         <section class="uimi-card uimi-banner">
           <h1 class="uimi-kicker">Good afternoon, Amina</h1>
           <p>Three invoices are waiting on approval and the Contoso migration is 10% complete. Review the pipeline before Friday’s finance meeting.</p>
@@ -507,7 +541,7 @@
         </section>
         </section>
 
-        <section class="uimi-page" data-uimi-page="dashboard-2" hidden>
+        <section class="uimi-page" data-uimi-page="dashboard-b" hidden>
         <header class="uimi-page-head">
           <h1 class="uimi-kicker">Overview</h1>
           <p>Accounts, delivery, and finance for this week.</p>
@@ -592,7 +626,7 @@
         </section>
         </section>
 
-        <section class="uimi-page" data-uimi-page="dashboard-3" hidden>
+        <section class="uimi-page" data-uimi-page="dashboard-c" hidden>
         <header class="uimi-page-head">
           <div class="uimi-cluster" style="justify-content:space-between;align-items:flex-end">
             <div>
@@ -696,6 +730,385 @@
             </div>
           </article>
         </section>
+        </section>
+
+        <section class="uimi-page" data-uimi-page="heading-a" hidden>
+          <p class="uimi-label">A1 · UPPERCASE</p>
+          <header class="uimi-page-head" data-uimi-demo="a1">
+            <div class="uimi-cluster" style="justify-content:space-between;align-items:flex-end">
+              <div>
+                <h1 class="uimi-kicker uimi-kicker--shade">Accounts</h1>
+                <p>Active customers and open invoices for this week.</p>
+              </div>
+              <div class="uimi-cluster">
+                <button class="uimi-btn uimi-btn--primary" type="button">Add account</button>
+                <button class="uimi-btn uimi-btn--ghost" type="button">Export</button>
+              </div>
+            </div>
+          </header>
+          <section class="uimi-card" data-uimi-demo="a1">
+            <div class="uimi-table-wrap">
+              <table class="uimi-table">
+                <thead>
+                  <tr>
+                    <th>Account</th>
+                    <th>Owner</th>
+                    <th>Status</th>
+                    <th>Balance</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Northwind ERP</td>
+                    <td>A. Rahman</td>
+                    <td><span class="uimi-badge uimi-badge--info">Active</span></td>
+                    <td>$12,400</td>
+                  </tr>
+                  <tr>
+                    <td>Contoso Retail</td>
+                    <td>M. Islam</td>
+                    <td><span class="uimi-badge uimi-badge--warn">In review</span></td>
+                    <td>$4,820</td>
+                  </tr>
+                  <tr>
+                    <td>Fabrikam Labs</td>
+                    <td>S. Noor</td>
+                    <td><span class="uimi-badge uimi-badge--ok">Approved</span></td>
+                    <td>$9,150</td>
+                  </tr>
+                  <tr>
+                    <td>Adventure Works</td>
+                    <td>R. Khan</td>
+                    <td><span class="uimi-badge uimi-badge--neutral">Draft</span></td>
+                    <td>$1,260</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <p class="uimi-label" style="margin-top:28px">A2 · Title Case</p>
+          <header class="uimi-page-head" data-uimi-demo="a2">
+            <div class="uimi-cluster" style="justify-content:space-between;align-items:flex-end">
+              <div>
+                <h1 class="uimi-kicker uimi-kicker--shade uimi-kicker--title">Accounts</h1>
+                <p>Active customers and open invoices for this week.</p>
+              </div>
+              <div class="uimi-cluster">
+                <button class="uimi-btn uimi-btn--primary" type="button">Add account</button>
+                <button class="uimi-btn uimi-btn--ghost" type="button">Export</button>
+              </div>
+            </div>
+          </header>
+          <section class="uimi-card" data-uimi-demo="a2">
+            <div class="uimi-table-wrap">
+              <table class="uimi-table">
+                <thead>
+                  <tr>
+                    <th>Account</th>
+                    <th>Owner</th>
+                    <th>Status</th>
+                    <th>Balance</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Northwind ERP</td>
+                    <td>A. Rahman</td>
+                    <td><span class="uimi-badge uimi-badge--info">Active</span></td>
+                    <td>$12,400</td>
+                  </tr>
+                  <tr>
+                    <td>Contoso Retail</td>
+                    <td>M. Islam</td>
+                    <td><span class="uimi-badge uimi-badge--warn">In review</span></td>
+                    <td>$4,820</td>
+                  </tr>
+                  <tr>
+                    <td>Fabrikam Labs</td>
+                    <td>S. Noor</td>
+                    <td><span class="uimi-badge uimi-badge--ok">Approved</span></td>
+                    <td>$9,150</td>
+                  </tr>
+                  <tr>
+                    <td>Adventure Works</td>
+                    <td>R. Khan</td>
+                    <td><span class="uimi-badge uimi-badge--neutral">Draft</span></td>
+                    <td>$1,260</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section class="uimi-page" data-uimi-page="heading-b" hidden>
+          <p class="uimi-label">B1 · UPPERCASE</p>
+          <header class="uimi-page-head" data-uimi-demo="b1">
+            <div class="uimi-cluster" style="justify-content:space-between;align-items:flex-end">
+              <div>
+                <h1 class="uimi-kicker">Accounts</h1>
+                <p>Active customers and open invoices for this week.</p>
+              </div>
+              <div class="uimi-cluster">
+                <button class="uimi-btn uimi-btn--primary" type="button">Add account</button>
+                <button class="uimi-btn uimi-btn--ghost" type="button">Export</button>
+              </div>
+            </div>
+          </header>
+          <section class="uimi-card" data-uimi-demo="b1">
+            <div class="uimi-table-wrap">
+              <table class="uimi-table">
+                <thead>
+                  <tr>
+                    <th>Account</th>
+                    <th>Owner</th>
+                    <th>Status</th>
+                    <th>Balance</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Northwind ERP</td>
+                    <td>A. Rahman</td>
+                    <td><span class="uimi-badge uimi-badge--info">Active</span></td>
+                    <td>$12,400</td>
+                  </tr>
+                  <tr>
+                    <td>Contoso Retail</td>
+                    <td>M. Islam</td>
+                    <td><span class="uimi-badge uimi-badge--warn">In review</span></td>
+                    <td>$4,820</td>
+                  </tr>
+                  <tr>
+                    <td>Fabrikam Labs</td>
+                    <td>S. Noor</td>
+                    <td><span class="uimi-badge uimi-badge--ok">Approved</span></td>
+                    <td>$9,150</td>
+                  </tr>
+                  <tr>
+                    <td>Adventure Works</td>
+                    <td>R. Khan</td>
+                    <td><span class="uimi-badge uimi-badge--neutral">Draft</span></td>
+                    <td>$1,260</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <p class="uimi-label" style="margin-top:28px">B2 · Title Case</p>
+          <header class="uimi-page-head" data-uimi-demo="b2">
+            <div class="uimi-cluster" style="justify-content:space-between;align-items:flex-end">
+              <div>
+                <h1 class="uimi-kicker uimi-kicker--title">Accounts</h1>
+                <p>Active customers and open invoices for this week.</p>
+              </div>
+              <div class="uimi-cluster">
+                <button class="uimi-btn uimi-btn--primary" type="button">Add account</button>
+                <button class="uimi-btn uimi-btn--ghost" type="button">Export</button>
+              </div>
+            </div>
+          </header>
+          <section class="uimi-card" data-uimi-demo="b2">
+            <div class="uimi-table-wrap">
+              <table class="uimi-table">
+                <thead>
+                  <tr>
+                    <th>Account</th>
+                    <th>Owner</th>
+                    <th>Status</th>
+                    <th>Balance</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Northwind ERP</td>
+                    <td>A. Rahman</td>
+                    <td><span class="uimi-badge uimi-badge--info">Active</span></td>
+                    <td>$12,400</td>
+                  </tr>
+                  <tr>
+                    <td>Contoso Retail</td>
+                    <td>M. Islam</td>
+                    <td><span class="uimi-badge uimi-badge--warn">In review</span></td>
+                    <td>$4,820</td>
+                  </tr>
+                  <tr>
+                    <td>Fabrikam Labs</td>
+                    <td>S. Noor</td>
+                    <td><span class="uimi-badge uimi-badge--ok">Approved</span></td>
+                    <td>$9,150</td>
+                  </tr>
+                  <tr>
+                    <td>Adventure Works</td>
+                    <td>R. Khan</td>
+                    <td><span class="uimi-badge uimi-badge--neutral">Draft</span></td>
+                    <td>$1,260</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section class="uimi-page" data-uimi-page="heading-c" hidden>
+          <p class="uimi-label">C1 · UPPERCASE</p>
+          <header class="uimi-page-head" data-uimi-demo="c1">
+            <div class="uimi-cluster" style="justify-content:space-between;align-items:flex-end">
+              <div>
+                <h1 class="uimi-kicker uimi-kicker--line">Accounts</h1>
+                <p>Active customers and open invoices for this week.</p>
+              </div>
+              <div class="uimi-cluster">
+                <button class="uimi-btn uimi-btn--primary" type="button">Add account</button>
+                <button class="uimi-btn uimi-btn--ghost" type="button">Export</button>
+              </div>
+            </div>
+          </header>
+          <section class="uimi-card" data-uimi-demo="c1">
+            <div class="uimi-table-wrap">
+              <table class="uimi-table">
+                <thead>
+                  <tr>
+                    <th>Account</th>
+                    <th>Owner</th>
+                    <th>Status</th>
+                    <th>Balance</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Northwind ERP</td>
+                    <td>A. Rahman</td>
+                    <td><span class="uimi-badge uimi-badge--info">Active</span></td>
+                    <td>$12,400</td>
+                  </tr>
+                  <tr>
+                    <td>Contoso Retail</td>
+                    <td>M. Islam</td>
+                    <td><span class="uimi-badge uimi-badge--warn">In review</span></td>
+                    <td>$4,820</td>
+                  </tr>
+                  <tr>
+                    <td>Fabrikam Labs</td>
+                    <td>S. Noor</td>
+                    <td><span class="uimi-badge uimi-badge--ok">Approved</span></td>
+                    <td>$9,150</td>
+                  </tr>
+                  <tr>
+                    <td>Adventure Works</td>
+                    <td>R. Khan</td>
+                    <td><span class="uimi-badge uimi-badge--neutral">Draft</span></td>
+                    <td>$1,260</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <p class="uimi-label" style="margin-top:28px">C2 · Title Case</p>
+          <header class="uimi-page-head" data-uimi-demo="c2">
+            <div class="uimi-cluster" style="justify-content:space-between;align-items:flex-end">
+              <div>
+                <h1 class="uimi-kicker uimi-kicker--line uimi-kicker--title">Accounts</h1>
+                <p>Active customers and open invoices for this week.</p>
+              </div>
+              <div class="uimi-cluster">
+                <button class="uimi-btn uimi-btn--primary" type="button">Add account</button>
+                <button class="uimi-btn uimi-btn--ghost" type="button">Export</button>
+              </div>
+            </div>
+          </header>
+          <section class="uimi-card" data-uimi-demo="c2">
+            <div class="uimi-table-wrap">
+              <table class="uimi-table">
+                <thead>
+                  <tr>
+                    <th>Account</th>
+                    <th>Owner</th>
+                    <th>Status</th>
+                    <th>Balance</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Northwind ERP</td>
+                    <td>A. Rahman</td>
+                    <td><span class="uimi-badge uimi-badge--info">Active</span></td>
+                    <td>$12,400</td>
+                  </tr>
+                  <tr>
+                    <td>Contoso Retail</td>
+                    <td>M. Islam</td>
+                    <td><span class="uimi-badge uimi-badge--warn">In review</span></td>
+                    <td>$4,820</td>
+                  </tr>
+                  <tr>
+                    <td>Fabrikam Labs</td>
+                    <td>S. Noor</td>
+                    <td><span class="uimi-badge uimi-badge--ok">Approved</span></td>
+                    <td>$9,150</td>
+                  </tr>
+                  <tr>
+                    <td>Adventure Works</td>
+                    <td>R. Khan</td>
+                    <td><span class="uimi-badge uimi-badge--neutral">Draft</span></td>
+                    <td>$1,260</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+        <section class="uimi-page" data-uimi-page="banner-a" hidden>
+          <section class="uimi-card uimi-banner">
+            <h1 class="uimi-kicker">Good afternoon, Amina</h1>
+            <p>Three invoices are waiting on approval and the Contoso migration is 10% complete. Review the pipeline before Friday’s finance meeting.</p>
+            <div class="uimi-cluster">
+              <a class="uimi-btn uimi-btn--white" href="#">Review invoices</a>
+              <a class="uimi-btn uimi-btn--on-dark" href="#">Open accounts</a>
+              <a class="uimi-btn uimi-btn--on-dark" href="#">View reports</a>
+            </div>
+          </section>
+          <section class="uimi-card">
+            <div class="uimi-table-wrap">
+              <table class="uimi-table">
+                <thead>
+                  <tr>
+                    <th>Account</th>
+                    <th>Owner</th>
+                    <th>Status</th>
+                    <th>Balance</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Northwind ERP</td>
+                    <td>A. Rahman</td>
+                    <td><span class="uimi-badge uimi-badge--info">Active</span></td>
+                    <td>$12,400</td>
+                  </tr>
+                  <tr>
+                    <td>Contoso Retail</td>
+                    <td>M. Islam</td>
+                    <td><span class="uimi-badge uimi-badge--warn">In review</span></td>
+                    <td>$4,820</td>
+                  </tr>
+                  <tr>
+                    <td>Fabrikam Labs</td>
+                    <td>S. Noor</td>
+                    <td><span class="uimi-badge uimi-badge--ok">Approved</span></td>
+                    <td>$9,150</td>
+                  </tr>
+                  <tr>
+                    <td>Adventure Works</td>
+                    <td>R. Khan</td>
+                    <td><span class="uimi-badge uimi-badge--neutral">Draft</span></td>
+                    <td>$1,260</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
         </section>
 
         <section class="uimi-page" data-uimi-page="buttons" hidden>
@@ -1945,6 +2358,6 @@
       <svg class="uimi-copy-fab__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
       <svg class="uimi-copy-fab__done" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7"/></svg>
     </button>
-    <script src="uimi.js?v=studio73"></script>
+    <script src="uimi.js?v=studio109"></script>
   </body>
 </html>

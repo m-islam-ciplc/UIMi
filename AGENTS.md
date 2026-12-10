@@ -8,7 +8,7 @@ UIMi is a **UI kit + preview catalog**. `index.html` shows many optional layouts
 - **Injected editors**: paint popover, liquid-glass gear/modal, copy FAB.
 - **Catalog chrome**: navbar/sidebar that links every Login / Dashboard / Buttons demo.
 - **UIMi logo**: `.uimi-kit-mark` / `icons/letter-u.png` — kit only. Product apps use their own logo in `.uimi-mark` (or omit it). Never paste the catalog brand into a child app.
-- **Every variant**: Login 1 + Login 2, Dashboard 1–3, all table demos, etc. Pick **one** of each family.
+- **Every variant**: Login A + Login B, Dashboard A–3, all table demos, etc. Pick **one** of each family.
 
 ## Do clone / reuse
 
@@ -20,14 +20,16 @@ UIMi is a **UI kit + preview catalog**. `index.html` shows many optional layouts
 
 Other Cursor sessions must **not** dump every login/table/dashboard into the product. Pick one per family:
 
-1. If the user says which one (e.g. “Login 2”, “freeze column table”) → use that.
+1. If the user says which one (e.g. “Login B”, “freeze column table”) → use that.
 2. If they don’t → ask once with the short list. Don’t build all variants while waiting.
-3. If they say “you pick” / “defaults” → use `*-1` (or the first simple pattern on that page).
+3. If they say “you pick” / “defaults” → use `*-a` (or the first simple pattern on that page).
 
 | Need | Catalog ids / patterns | Default |
 | --- | --- | --- |
-| Login | `login-1`, `login-2` | `login-1` |
-| Dashboard | `dashboard-1` … `dashboard-3` | `dashboard-1` |
+| Login | `login-a`, `login-b` | `login-a` |
+| Dashboard | `dashboard-a` … `dashboard-c` | `dashboard-a` |
+| Heading | `heading-a` (shade: A1 ACCOUNTS · A2 Accounts) · `heading-b` (plain: B1 ACCOUNTS · B2 Accounts) · `heading-c` (line: C1 ACCOUNTS · C2 Accounts) | `heading-a` (A1) |
+| Banner | `banner-a` (`.uimi-banner` surface — not a heading) | `banner-a` |
 | Button radius | rounded / square / pill / `uimi-btn--oval` (catalog `#buttons` is 2×2) | rounded |
 | Table | plain · `--freeze-head` · `--freeze-col` · both+end | plain wrap |
 | Cards / forms / etc. | multiple demos on one page | one block only |
