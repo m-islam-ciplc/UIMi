@@ -1233,6 +1233,7 @@
       ['[data-uimi-page="badges"] .uimi-badge', "badges-badge"],
       ['[data-uimi-page="forms"] .uimi-card', "forms-card"],
       ['[data-uimi-page="forms"] .uimi-input', "forms-input"],
+      ['[data-uimi-page="forms"] .uimi-valid-tip', "forms-valid-tip"],
       ['[data-uimi-page="tabs"] .uimi-card', "tabs-card"],
       ['[data-uimi-page="settings"] .uimi-card', "settings-card"],
 
@@ -3499,9 +3500,11 @@
 
     const week = document.createElement("div");
     week.className = "uimi-calendar__week";
-    WEEKDAYS.forEach((day) => {
+    WEEKDAYS.forEach((day, dayIndex) => {
       const label = document.createElement("span");
       label.textContent = day;
+      // Bangladesh weekend: Friday + Saturday
+      if (dayIndex === 5 || dayIndex === 6) label.classList.add("is-weekend");
       week.append(label);
     });
 
@@ -3522,6 +3525,8 @@
         date = new Date(year, month, index - start + 1);
       }
       button.textContent = String(date.getDate());
+      const weekday = date.getDay();
+      if (weekday === 5 || weekday === 6) button.classList.add("is-weekend");
       if (sameDay(date, today)) button.classList.add("is-today");
       if (sameDay(date, selected)) button.classList.add("is-selected");
       button.addEventListener("click", (event) => {

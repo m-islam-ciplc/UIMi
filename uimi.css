@@ -2214,7 +2214,12 @@ html:not([data-uimi-session="in"]) .uimi-signout {
 }
 
 .uimi-page-head .uimi-kicker--shade {
+  justify-self: start;
   color: var(--uimi-chrome-ink);
+}
+
+.uimi-page-head .uimi-kicker--line {
+  justify-self: start;
 }
 
 /* Heading style: gradient underline — chrome→transparent, 6× text width, below text */
@@ -2807,11 +2812,17 @@ html.uimi-modal-open {
 
 .uimi-card h3,
 .uimi-card h2 {
-  margin: 0;
+  margin: 0 0 16px;
   font-size: 11px;
   font-weight: 650;
   letter-spacing: -0.3px;
   font-family: var(--uimi-font-display);
+}
+
+/* Grid cards already space children via gap — avoid double offset under the title. */
+.uimi-card.uimi-grid > h2,
+.uimi-card.uimi-grid > h3 {
+  margin-bottom: 0;
 }
 
 .uimi-snippet {
@@ -3558,6 +3569,62 @@ html.uimi-modal-open {
   color: var(--uimi-danger);
 }
 
+/* Validation tip — browser-like bubble under a control (not native UA UI) */
+.uimi-field-control {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.uimi-valid-tip {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 8px);
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(100%, 280px);
+  padding: 8px 10px;
+  border: 1px solid var(--uimi-line);
+  border-radius: var(--uimi-radius-sm);
+  background: var(--uimi-surface);
+  color: var(--uimi-ink);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  box-shadow: var(--uimi-shadow-sm), 0 8px 20px color-mix(in srgb, var(--uimi-ink) 10%, transparent);
+  pointer-events: none;
+}
+
+.uimi-valid-tip::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: -6px;
+  width: 10px;
+  height: 10px;
+  border-left: 1px solid var(--uimi-line);
+  border-top: 1px solid var(--uimi-line);
+  background: var(--uimi-surface);
+  transform: rotate(45deg);
+}
+
+.uimi-valid-tip__ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  background: var(--uimi-warning);
+  color: var(--uimi-warning-ink);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+}
+
 .uimi-dropdown,
 .uimi-datepicker {
   position: relative;
@@ -3784,6 +3851,12 @@ html.uimi-modal-open {
   text-align: center;
 }
 
+/* Bangladesh weekend (Friday + Saturday) */
+.uimi-calendar__week span.is-weekend,
+.uimi-calendar__day.is-weekend {
+  color: var(--uimi-danger);
+}
+
 .uimi-calendar__day {
   min-height: 32px;
   border: 0;
@@ -3804,6 +3877,10 @@ html.uimi-modal-open {
   opacity: 0.45;
 }
 
+.uimi-calendar__day.is-muted.is-weekend {
+  color: var(--uimi-danger);
+}
+
 .uimi-calendar__day.is-today {
   box-shadow: inset 0 0 0 1px var(--uimi-primary);
 }
@@ -3812,6 +3889,10 @@ html.uimi-modal-open {
   background: var(--uimi-primary);
   color: var(--uimi-primary-ink);
   box-shadow: none;
+}
+
+.uimi-calendar__day.is-selected.is-weekend {
+  color: var(--uimi-primary-ink);
 }
 
 .uimi-card:has(.uimi-datepicker),

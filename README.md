@@ -144,7 +144,17 @@ In the preview: open the page you want → copy button in the corner (respects U
 </div>
 ```
 
-**Forms** — sizes match buttons: `--md` (32px, default) and `--sm` (28px). Use the same size on the field and its button. Also: checkbox (`.uimi-check`), radio (`.uimi-radio`), switch (`.uimi-switch`), toggle group (`.uimi-toggle`).
+**Forms** — sizes match buttons: `--md` (32px, default) and `--sm` (28px). Use the same size on the field and its button. Also: checkbox (`.uimi-check`), radio (`.uimi-radio`), switch (`.uimi-switch`), toggle group (`.uimi-toggle`). Inline errors use `.uimi-field-msg--error`. Browser-like required bubble: `.uimi-valid-tip` inside `.uimi-field-control` (show/hide yourself; not native UA UI).
+
+```html
+<div class="uimi-field-control">
+  <input class="uimi-input uimi-input--error" aria-invalid="true" aria-describedby="email-tip" />
+  <div class="uimi-valid-tip" id="email-tip" role="alert">
+    <span class="uimi-valid-tip__ico" aria-hidden="true">!</span>
+    Please fill out this field.
+  </div>
+</div>
+```
 
 ```html
 <input class="uimi-input uimi-input--md" />
