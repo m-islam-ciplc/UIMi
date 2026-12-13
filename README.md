@@ -116,6 +116,7 @@ The catalog shows options side by side. Ship **one** of each family you need.
 | Dashboard | `dashboard-a` … `dashboard-c` | `dashboard-a` |
 | Heading | `heading-a` … `heading-c` (each A1/A2 style pair) | `heading-a` (A1) |
 | Banner | `banner-a` | `banner-a` |
+| Time | `time-a` (basic) · `time-b` (analog) · `time-c` (parts) | `time-a` |
 | Buttons | rounded / square / pill / oval | rounded |
 | Tables | plain wrap · freeze-head · freeze-col · both | plain wrap |
 
@@ -144,7 +145,17 @@ In the preview: open the page you want → copy button in the corner (respects U
 </div>
 ```
 
-**Forms** — sizes match buttons: `--md` (32px, default) and `--sm` (28px). Use the same size on the field and its button. Also: checkbox (`.uimi-check`), radio (`.uimi-radio`), switch (`.uimi-switch`), toggle group (`.uimi-toggle`). Inline errors use `.uimi-field-msg--error`. Browser-like required bubble: `.uimi-valid-tip` inside `.uimi-field-control` (show/hide yourself; not native UA UI).
+**Time** — catalog pages `#time-a` … `#time-c`. All use 12-hour `hh:mm AM/PM` and 5-minute steps. Pick one: basic columns (`data-uimi-timepicker="basic"`), analog clock (`="analog"`), or inline parts (`.uimi-timeparts`). Default: Time A.
+
+```html
+<div class="uimi-timepicker" data-uimi-timepicker="basic">
+  <input class="uimi-input" type="text" readonly value="09:30 AM" />
+  <button class="uimi-timepicker__btn" type="button" aria-label="Open time">…</button>
+  <div class="uimi-timepanel" hidden role="dialog" aria-label="Time"></div>
+</div>
+```
+
+**Forms** — sizes match buttons: `--md` (32px, default) and `--sm` (28px). Use the same size on the field and its button. Also: checkbox (`.uimi-check`), radio (`.uimi-radio`), switch (`.uimi-switch`), toggle group (`.uimi-toggle`), datepicker (`.uimi-datepicker`). Inline errors use `.uimi-field-msg--error`. Browser-like required bubble: `.uimi-valid-tip` inside `.uimi-field-control` (show/hide yourself; not native UA UI).
 
 ```html
 <div class="uimi-field-control">
@@ -209,6 +220,7 @@ More patterns (forms, tabs, charts, alerts, pagination) live in `index.html` and
 | Dashboard | `#dashboard-a`, `#dashboard-b`, `#dashboard-c` |
 | Heading | `#heading-a` … `#heading-c` |
 | Banner | `#banner-a` |
+| Time | `#time-a` … `#time-c` |
 | Settings | `#settings` |
 | Components | `#buttons`, `#cards`, `#tables`, `#charts`, `#notifications`, `#modals`, `#badges`, `#forms`, `#tabs` |
 
@@ -221,6 +233,9 @@ More patterns (forms, tabs, charts, alerts, pagination) live in `index.html` and
 - Heading B — plain; two sections: B1 UPPERCASE · B2 Title Case (pick one)
 - Heading C — gradient underline; two sections: C1 UPPERCASE · C2 Title Case (pick one)
 - Banner A — `.uimi-banner` chrome surface + content (not a heading variant)  
+- Time A — basic columns, 5-min, AM/PM + Cancel/OK  
+- Time B — analog clock, 5-min, AM/PM + Cancel/OK  
+- Time C — inline hour / minute / AM·PM parts (C1 mid · C2 small)
 
 
 ---

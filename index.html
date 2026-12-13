@@ -25,7 +25,7 @@
         );
       })();
     </script>
-    <link rel="stylesheet" href="uimi.css?v=studio116" />
+    <link rel="stylesheet" href="uimi.css?v=studio122" />
   </head>
   <body class="uimi-body">
     <!-- AUTHORING ONLY — Design bar / Paint / Move / Glass. Not product UI. Do not copy into apps. -->
@@ -211,6 +211,17 @@
             <svg class="uimi-nav-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19V6m5 13V9m5 10V4m5 15v-7"/></svg>
             Charts
           </a>
+          <details class="uimi-nav-sub">
+            <summary>
+              <svg class="uimi-nav-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+              Time
+            </summary>
+            <div class="uimi-nav-flyout">
+              <a href="#time-a">Time A</a>
+              <a href="#time-b">Time B</a>
+              <a href="#time-c">Time C</a>
+            </div>
+          </details>
           <a href="#forms">
             <svg class="uimi-nav-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
             Forms
@@ -324,6 +335,14 @@
             <a href="#modals">Modals</a>
             <a href="#badges">Badges</a>
             <p class="uimi-nav-label">Inputs</p>
+            <details class="uimi-nav-group uimi-nav-sub" open>
+              <summary>Time</summary>
+              <div class="uimi-nav-flyout">
+                <a href="#time-a">Time A</a>
+                <a href="#time-b">Time B</a>
+                <a href="#time-c">Time C</a>
+              </div>
+            </details>
             <a href="#forms">Forms</a>
             <p class="uimi-nav-label">Navigation</p>
             <a href="#tabs">Tabs</a>
@@ -2029,10 +2048,100 @@
         </section>
         </section>
 
+
+        <section class="uimi-page" data-uimi-page="time-a" hidden>
+          <aside class="uimi-note" aria-label="Time A">
+            <div class="uimi-note__bar" aria-hidden="true"><i></i><i></i><i></i><span>Time A</span></div>
+            <p>Basic columns — 12-hour AM/PM, 5-minute steps, Cancel / OK. Same field sizes as Forms (mid 32 / small 28).</p>
+          </aside>
+          <section class="uimi-card">
+            <div class="uimi-grid">
+              <div class="uimi-field uimi-col-6">
+                <span class="uimi-label">Basic · Mid</span>
+                <div class="uimi-timepicker" data-uimi-timepicker="basic">
+                  <input class="uimi-input uimi-input--md" type="text" readonly value="09:30 AM" aria-haspopup="dialog" aria-label="Basic time mid" />
+                  <button class="uimi-timepicker__btn" type="button" aria-label="Open time">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+                  </button>
+                  <div class="uimi-timepanel" hidden role="dialog" aria-label="Time"></div>
+                </div>
+              </div>
+              <div class="uimi-field uimi-col-6">
+                <span class="uimi-label">Basic · Small</span>
+                <div class="uimi-timepicker" data-uimi-timepicker="basic">
+                  <input class="uimi-input uimi-input--sm" type="text" readonly value="09:30 AM" aria-haspopup="dialog" aria-label="Basic time small" />
+                  <button class="uimi-timepicker__btn" type="button" aria-label="Open time">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+                  </button>
+                  <div class="uimi-timepanel" hidden role="dialog" aria-label="Time"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="uimi-page" data-uimi-page="time-b" hidden>
+          <aside class="uimi-note" aria-label="Time B">
+            <div class="uimi-note__bar" aria-hidden="true"><i></i><i></i><i></i><span>Time B</span></div>
+            <p>Analog clock — same AM/PM and 5-minute steps. Readout uses display font at title size (16px); dial numbers match calendar day type (11px).</p>
+          </aside>
+          <section class="uimi-card">
+            <div class="uimi-grid">
+              <div class="uimi-field uimi-col-6">
+                <span class="uimi-label">Analog · Mid</span>
+                <div class="uimi-timepicker" data-uimi-timepicker="analog">
+                  <input class="uimi-input uimi-input--md" type="text" readonly value="09:30 AM" aria-haspopup="dialog" aria-label="Analog time mid" />
+                  <button class="uimi-timepicker__btn" type="button" aria-label="Open time">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+                  </button>
+                  <div class="uimi-timepanel" hidden role="dialog" aria-label="Time"></div>
+                </div>
+              </div>
+              <div class="uimi-field uimi-col-6">
+                <span class="uimi-label">Analog · Small</span>
+                <div class="uimi-timepicker" data-uimi-timepicker="analog">
+                  <input class="uimi-input uimi-input--sm" type="text" readonly value="09:30 AM" aria-haspopup="dialog" aria-label="Analog time small" />
+                  <button class="uimi-timepicker__btn" type="button" aria-label="Open time">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+                  </button>
+                  <div class="uimi-timepanel" hidden role="dialog" aria-label="Time"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="uimi-page" data-uimi-page="time-c" hidden>
+          <aside class="uimi-note" aria-label="Time C">
+            <div class="uimi-note__bar" aria-hidden="true"><i></i><i></i><i></i><span>Time C</span></div>
+            <p>Inline hour / minute / AM·PM parts — 5-minute steps, kit selects, mid and small.</p>
+          </aside>
+          <section class="uimi-card">
+            <div class="uimi-grid">
+              <div class="uimi-field uimi-col-6">
+                <span class="uimi-label">Parts · Mid</span>
+                <div class="uimi-timeparts" data-uimi-timeparts data-value="09:30 AM">
+                  <select class="uimi-select uimi-select--md" data-part="hour" aria-label="Hour mid"></select>
+                  <select class="uimi-select uimi-select--md" data-part="minute" aria-label="Minute mid"></select>
+                  <select class="uimi-select uimi-select--md" data-part="period" aria-label="AM or PM mid"></select>
+                </div>
+              </div>
+              <div class="uimi-field uimi-col-6">
+                <span class="uimi-label">Parts · Small</span>
+                <div class="uimi-timeparts" data-uimi-timeparts data-value="09:30 AM">
+                  <select class="uimi-select uimi-select--sm" data-part="hour" aria-label="Hour small"></select>
+                  <select class="uimi-select uimi-select--sm" data-part="minute" aria-label="Minute small"></select>
+                  <select class="uimi-select uimi-select--sm" data-part="period" aria-label="AM or PM small"></select>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+
         <section class="uimi-page" data-uimi-page="forms" hidden>
         <aside class="uimi-note" aria-label="Forms">
           <div class="uimi-note__bar" aria-hidden="true"><i></i><i></i><i></i><span>Forms</span></div>
-          <p>One sample of each control. Labels name the type. Sizes are mid (32) and small (28), same as buttons. Includes checkbox, radio, switch, toggle, inline error text, and a validation tip bubble (`.uimi-valid-tip`).</p>
+          <p>One sample of each control. Labels name the type. Sizes are mid (32) and small (28), same as buttons. Includes checkbox, radio, switch, toggle, date pickers, inline error text, and a validation tip bubble (`.uimi-valid-tip`). Time pickers live under Time A–C.</p>
         </aside>
         <section class="uimi-card">
           <div class="uimi-grid">
@@ -2356,6 +2465,6 @@
       <svg class="uimi-copy-fab__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
       <svg class="uimi-copy-fab__done" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7"/></svg>
     </button>
-    <script src="uimi.js?v=studio116"></script>
+    <script src="uimi.js?v=studio121"></script>
   </body>
 </html>

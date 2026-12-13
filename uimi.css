@@ -3501,9 +3501,19 @@ html.uimi-modal-open {
   min-height: calc(28px * 3);
 }
 
-.uimi-datepicker:has(.uimi-input--sm) .uimi-datepicker__btn {
+.uimi-datepicker:has(.uimi-input--sm) .uimi-datepicker__btn,
+.uimi-timepicker:has(.uimi-input--sm) .uimi-timepicker__btn {
   width: 28px;
   height: 28px;
+}
+
+.uimi-timeparts .uimi-dropdown__trigger.uimi-select--md {
+  min-height: 32px;
+}
+
+.uimi-timeparts .uimi-dropdown__trigger.uimi-select--sm {
+  min-height: 28px;
+  padding: 2px 18px 2px 6px;
 }
 
 .uimi-dateparts .uimi-dropdown__trigger.uimi-select--md {
@@ -3626,7 +3636,8 @@ html.uimi-modal-open {
 }
 
 .uimi-dropdown,
-.uimi-datepicker {
+.uimi-datepicker,
+.uimi-timepicker {
   position: relative;
 }
 
@@ -3710,11 +3721,13 @@ html.uimi-modal-open {
   border-color: var(--uimi-line);
 }
 
-.uimi-datepicker .uimi-input {
+.uimi-datepicker .uimi-input,
+.uimi-timepicker .uimi-input {
   padding-right: 30px;
 }
 
-.uimi-datepicker__btn {
+.uimi-datepicker__btn,
+.uimi-timepicker__btn {
   position: absolute;
   top: 50%;
   right: 6px;
@@ -3730,9 +3743,222 @@ html.uimi-modal-open {
   cursor: pointer;
 }
 
-.uimi-datepicker__btn:hover {
+.uimi-datepicker__btn:hover,
+.uimi-timepicker__btn:hover {
   color: var(--uimi-ink);
   background: var(--uimi-bg);
+}
+
+.uimi-timepanel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 220px;
+  padding: 9px;
+  border: 1px solid var(--uimi-line);
+  border-radius: var(--uimi-radius-sm);
+  background: var(--uimi-surface);
+  box-shadow: var(--uimi-shadow);
+  font-family: var(--uimi-font);
+  font-size: 11px;
+}
+
+/* Author display:flex otherwise beats UA [hidden] and leaves the panel always open */
+.uimi-timepanel[hidden] {
+  display: none;
+}
+
+.uimi-timepanel__cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 6px;
+  min-height: 148px;
+}
+
+.uimi-timepanel__col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 168px;
+  overflow: auto;
+  padding: 2px;
+  border: 1px solid var(--uimi-line);
+  border-radius: var(--uimi-radius-sm);
+  background: var(--uimi-bg);
+}
+
+.uimi-timepanel__opt {
+  flex: none;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--uimi-ink);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  min-height: 28px;
+  padding: 6px 8px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.uimi-timepanel__opt:hover {
+  background: color-mix(in srgb, var(--uimi-primary) 12%, var(--uimi-surface));
+}
+
+.uimi-timepanel__opt.is-selected {
+  background: var(--uimi-primary);
+  color: var(--uimi-primary-ink);
+}
+
+.uimi-timepanel__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+}
+
+.uimi-timepanel--analog {
+  min-width: 248px;
+}
+
+.uimi-timeclock {
+  display: grid;
+  gap: 9px;
+  justify-items: center;
+}
+
+.uimi-timeclock__readout {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--uimi-font-display);
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  color: var(--uimi-ink);
+}
+
+.uimi-timeclock__part {
+  border: 0;
+  border-radius: var(--uimi-radius-sm);
+  background: var(--uimi-bg);
+  color: inherit;
+  font: inherit;
+  min-height: 32px;
+  padding: 3px 9px;
+  cursor: pointer;
+}
+
+.uimi-timeclock__part.is-active {
+  background: var(--uimi-primary);
+  color: var(--uimi-primary-ink);
+}
+
+.uimi-timeclock__face {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 1px solid var(--uimi-line);
+  background: var(--uimi-bg);
+  touch-action: none;
+}
+
+.uimi-timeclock__face::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--uimi-primary);
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+.uimi-timeclock__hand {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2px;
+  height: 72px;
+  margin-left: -1px;
+  margin-top: -72px;
+  transform-origin: 50% 100%;
+  background: var(--uimi-primary);
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.uimi-timeclock__hand--minute {
+  height: 84px;
+  margin-top: -84px;
+  background: color-mix(in srgb, var(--uimi-primary) 70%, var(--uimi-ink));
+}
+
+.uimi-timeclock__num {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  margin: -14px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--uimi-ink);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+
+.uimi-timeclock__num.is-selected {
+  background: var(--uimi-primary);
+  color: var(--uimi-primary-ink);
+}
+
+.uimi-timeclock__period {
+  display: flex;
+  gap: 9px;
+}
+
+.uimi-timeparts {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.uimi-timeparts .uimi-dropdown {
+  flex: 1;
+  min-width: 0;
+}
+
+.uimi-timeparts .uimi-dropdown__trigger {
+  width: 100%;
+}
+
+/* Catalog demos — same field rhythm as Forms */
+.uimi-page[data-uimi-page^="time-"] .uimi-card {
+  display: grid;
+  gap: 16px;
+}
+
+.uimi-page[data-uimi-page^="time-"] .uimi-field {
+  max-width: 320px;
+}
+
+.uimi-page[data-uimi-page="time-c"] .uimi-field {
+  max-width: 420px;
 }
 
 .uimi-datepicker .uimi-calendar {
@@ -3896,6 +4122,7 @@ html.uimi-modal-open {
 }
 
 .uimi-card:has(.uimi-datepicker),
+.uimi-card:has(.uimi-timepicker),
 .uimi-card:has(.uimi-dropdown) {
   overflow: visible;
   filter: none;

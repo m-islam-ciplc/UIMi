@@ -61,6 +61,7 @@ Multiple pages/blocks are **reference options**, not screens to ship together. N
 | Dashboard | `dashboard-a`, `dashboard-b`, `dashboard-c` | `dashboard-a` |
 | Heading | `heading-a` (shade: A1 ACCOUNTS · A2 Accounts) · `heading-b` (plain: B1 ACCOUNTS · B2 Accounts) · `heading-c` (line: C1 ACCOUNTS · C2 Accounts) | `heading-a` (A1) |
 | Banner | `banner-a` (`.uimi-banner` surface — not a heading) | `banner-a` |
+| Time | `time-a` (basic 5-min AM/PM) · `time-b` (analog 5-min AM/PM) · `time-c` (hour/minute/AM·PM parts) | `time-a` |
 | Buttons | rounded / square / pill / `uimi-btn--oval` (catalog `#buttons` 2×2) | rounded |
 | Tables | plain wrap · freeze-head · freeze-col · freeze-head+cols | plain `.uimi-table-wrap` unless they need sticky scroll |
 | Cards / forms / tabs / … | several demos on one page | first / simplest pattern that matches the job |

@@ -177,7 +177,7 @@
   };
   writeSession(readSession(), localStorage.getItem(sessionKey) === "in");
 
-  const pages = ["login-a", "login-b", "dashboard-a", "dashboard-b", "dashboard-c", "heading-a", "heading-b", "heading-c", "banner-a", "buttons", "cards", "tables", "notifications", "modals", "badges", "charts", "forms", "tabs", "settings"];
+  const pages = ["login-a", "login-b", "dashboard-a", "dashboard-b", "dashboard-c", "heading-a", "heading-b", "heading-c", "banner-a", "buttons", "cards", "tables", "notifications", "modals", "badges", "charts", "time-a", "time-b", "time-c", "forms", "tabs", "settings"];
   const loginPages = ["login-a", "login-b"];
   const workspacePages = pages.filter((id) => !loginPages.includes(id));
   const pageLabels = {
@@ -197,6 +197,9 @@
     modals: "Modals",
     badges: "Badges",
     charts: "Charts",
+    "time-a": "Time A",
+    "time-b": "Time B",
+    "time-c": "Time C",
     forms: "Forms",
     tabs: "Tabs",
     settings: "Settings",
@@ -1231,6 +1234,12 @@
       ['[data-uimi-page="notifications"] .uimi-alert', "notify-alert"],
       ['[data-uimi-page="badges"] .uimi-card', "badges-card"],
       ['[data-uimi-page="badges"] .uimi-badge', "badges-badge"],
+      ['[data-uimi-page="time-a"] .uimi-card', "timea-card"],
+      ['[data-uimi-page="time-a"] .uimi-timepicker', "timea-picker"],
+      ['[data-uimi-page="time-b"] .uimi-card', "timeb-card"],
+      ['[data-uimi-page="time-b"] .uimi-timepicker', "timeb-picker"],
+      ['[data-uimi-page="time-c"] .uimi-card', "timec-card"],
+      ['[data-uimi-page="time-c"] .uimi-timeparts', "timec-parts"],
       ['[data-uimi-page="forms"] .uimi-card', "forms-card"],
       ['[data-uimi-page="forms"] .uimi-input', "forms-input"],
       ['[data-uimi-page="forms"] .uimi-valid-tip', "forms-valid-tip"],
@@ -3348,6 +3357,282 @@
       const calendar = root.querySelector(".uimi-calendar");
       if (calendar) calendar.hidden = true;
     });
+    document.querySelectorAll("[data-uimi-timepicker]").forEach((root) => {
+      if (root === except || (except && root.contains(except))) return;
+      const panel = root.querySelector(".uimi-timepanel");
+      if (panel) panel.hidden = true;
+    });
+  };
+
+
+  const pad2 = (value) => String(value).padStart(2, "0");
+  const snap5 = (minute) => {
+    const snapped = Math.round(Number(minute) / 5) * 5;
+    return ((snapped % 60) + 60) % 60;
+  };
+  const to12 = (hour24) => {
+    const period = hour24 >= 12 ? "PM" : "AM";
+    const hour12 = hour24 % 12 || 12;
+    return { hour12, period };
+  };
+  const to24 = (hour12, period) => {
+    const h = Number(hour12);
+    if (period === "AM") return h === 12 ? 0 : h;
+    return h === 12 ? 12 : h + 12;
+  };
+  const formatTime = (hour, minute) => {
+    const { hour12, period } = to12(hour);
+    return `${pad2(hour12)}:${pad2(snap5(minute))} ${period}`;
+  };
+  const parseTime = (value) => {
+    const pretty = String(value).trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+    if (!pretty) return null;
+    const hour12 = Number(pretty[1]);
+    const minute = snap5(pretty[2]);
+    const period = pretty[3].toUpperCase();
+    if (hour12 < 1 || hour12 > 12 || minute > 55) return null;
+    return { hour: to24(hour12, period), minute };
+  };
+  const hour12Options = () => Array.from({ length: 12 }, (_, i) => {
+    const hour12 = i + 1;
+    return [hour12, pad2(hour12)];
+  });
+  const minuteOptions = () => Array.from({ length: 12 }, (_, i) => {
+    const minute = i * 5;
+    return [minute, pad2(minute)];
+  });
+  const periodOptions = () => [["AM", "AM"], ["PM", "PM"]];
+
+  const makeTimeOpt = (label, value, selected, onPick) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "uimi-timepanel__opt" + (String(value) === String(selected) ? " is-selected" : "");
+    button.textContent = label;
+    button.setAttribute("data-value", String(value));
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      onPick(value);
+    });
+    return button;
+  };
+
+  const paintTimeCol = (col, options, selected, onPick) => {
+    col.replaceChildren();
+    options.forEach(([value, label]) => {
+      col.append(makeTimeOpt(label, value, selected, onPick));
+    });
+    const active = col.querySelector(".is-selected");
+    if (active) active.scrollIntoView({ block: "nearest" });
+  };
+
+  const buildBasicTimePanel = (panel, getDraft, setDraft, onCancel, onOk) => {
+    panel.replaceChildren();
+    panel.classList.add("uimi-timepanel");
+    panel.classList.remove("uimi-timepanel--analog");
+    const cols = document.createElement("div");
+    cols.className = "uimi-timepanel__cols";
+    const hourCol = document.createElement("div");
+    hourCol.className = "uimi-timepanel__col";
+    const minuteCol = document.createElement("div");
+    minuteCol.className = "uimi-timepanel__col";
+    const periodCol = document.createElement("div");
+    periodCol.className = "uimi-timepanel__col";
+    cols.append(hourCol, minuteCol, periodCol);
+
+    const actions = document.createElement("div");
+    actions.className = "uimi-timepanel__actions";
+    const cancel = document.createElement("button");
+    cancel.type = "button";
+    cancel.className = "uimi-btn uimi-btn--ghost uimi-btn--sm";
+    cancel.textContent = "Cancel";
+    const ok = document.createElement("button");
+    ok.type = "button";
+    ok.className = "uimi-btn uimi-btn--primary uimi-btn--sm";
+    ok.textContent = "OK";
+    actions.append(cancel, ok);
+
+    const paint = () => {
+      const draft = getDraft();
+      const { hour12, period } = to12(draft.hour);
+      paintTimeCol(hourCol, hour12Options(), hour12, (value) => {
+        setDraft({ hour: to24(value, to12(getDraft().hour).period), minute: getDraft().minute });
+        paint();
+      });
+      paintTimeCol(minuteCol, minuteOptions(), snap5(draft.minute), (value) => {
+        setDraft({ hour: getDraft().hour, minute: Number(value) });
+        paint();
+      });
+      paintTimeCol(periodCol, periodOptions(), period, (value) => {
+        const current = to12(getDraft().hour);
+        setDraft({ hour: to24(current.hour12, value), minute: getDraft().minute });
+        paint();
+      });
+    };
+
+    cancel.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      onCancel();
+    });
+    ok.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      onOk();
+    });
+    panel.append(cols, actions);
+    panel.addEventListener("click", (event) => event.stopPropagation());
+    paint();
+  };
+
+  const clockPoint = (index, total, radius) => {
+    const angle = ((index / total) * Math.PI * 2) - Math.PI / 2;
+    return { x: 100 + Math.cos(angle) * radius, y: 100 + Math.sin(angle) * radius };
+  };
+
+  const buildAnalogTimePanel = (panel, getDraft, setDraft, onCancel, onOk) => {
+    panel.replaceChildren();
+    panel.classList.add("uimi-timepanel", "uimi-timepanel--analog");
+    let mode = "hour";
+
+    const clock = document.createElement("div");
+    clock.className = "uimi-timeclock";
+    const readout = document.createElement("div");
+    readout.className = "uimi-timeclock__readout";
+    const hourBtn = document.createElement("button");
+    hourBtn.type = "button";
+    hourBtn.className = "uimi-timeclock__part";
+    const minuteBtn = document.createElement("button");
+    minuteBtn.type = "button";
+    minuteBtn.className = "uimi-timeclock__part";
+    const colon = document.createElement("span");
+    colon.textContent = ":";
+    colon.setAttribute("aria-hidden", "true");
+    readout.append(hourBtn, colon, minuteBtn);
+
+    const face = document.createElement("div");
+    face.className = "uimi-timeclock__face";
+    const hand = document.createElement("div");
+    hand.className = "uimi-timeclock__hand";
+    face.append(hand);
+
+    const periodWrap = document.createElement("div");
+    periodWrap.className = "uimi-timeclock__period";
+    const amBtn = document.createElement("button");
+    amBtn.type = "button";
+    amBtn.textContent = "AM";
+    const pmBtn = document.createElement("button");
+    pmBtn.type = "button";
+    pmBtn.textContent = "PM";
+    periodWrap.append(amBtn, pmBtn);
+
+    const actions = document.createElement("div");
+    actions.className = "uimi-timepanel__actions";
+    const cancel = document.createElement("button");
+    cancel.type = "button";
+    cancel.className = "uimi-btn uimi-btn--ghost uimi-btn--sm";
+    cancel.textContent = "Cancel";
+    const ok = document.createElement("button");
+    ok.type = "button";
+    ok.className = "uimi-btn uimi-btn--primary uimi-btn--sm";
+    ok.textContent = "OK";
+    actions.append(cancel, ok);
+
+    const paint = () => {
+      const draft = getDraft();
+      const { hour12, period } = to12(draft.hour);
+      const minute = snap5(draft.minute);
+      hourBtn.textContent = pad2(hour12);
+      minuteBtn.textContent = pad2(minute);
+      hourBtn.classList.toggle("is-active", mode === "hour");
+      minuteBtn.classList.toggle("is-active", mode === "minute");
+      amBtn.className = "uimi-btn uimi-btn--sm " + (period === "AM" ? "uimi-btn--primary" : "uimi-btn--ghost");
+      pmBtn.className = "uimi-btn uimi-btn--sm " + (period === "PM" ? "uimi-btn--primary" : "uimi-btn--ghost");
+      face.querySelectorAll(".uimi-timeclock__num").forEach((node) => node.remove());
+      if (mode === "hour") {
+        hand.className = "uimi-timeclock__hand";
+        hand.style.transform = `rotate(${(hour12 % 12) * 30}deg)`;
+        for (let hour = 1; hour <= 12; hour += 1) {
+          const { x, y } = clockPoint(hour % 12, 12, 78);
+          const num = document.createElement("button");
+          num.type = "button";
+          num.className = "uimi-timeclock__num" + (hour === hour12 ? " is-selected" : "");
+          num.textContent = String(hour);
+          num.style.left = `${x}px`;
+          num.style.top = `${y}px`;
+          num.addEventListener("click", (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            setDraft({ hour: to24(hour, to12(getDraft().hour).period), minute: getDraft().minute });
+            mode = "minute";
+            paint();
+          });
+          face.append(num);
+        }
+      } else {
+        hand.className = "uimi-timeclock__hand uimi-timeclock__hand--minute";
+        hand.style.transform = `rotate(${(minute / 5) * 30}deg)`;
+        for (let step = 0; step < 12; step += 1) {
+          const minuteValue = step * 5;
+          const { x, y } = clockPoint(step, 12, 78);
+          const num = document.createElement("button");
+          num.type = "button";
+          num.className = "uimi-timeclock__num" + (minuteValue === minute ? " is-selected" : "");
+          num.textContent = pad2(minuteValue);
+          num.style.left = `${x}px`;
+          num.style.top = `${y}px`;
+          num.addEventListener("click", (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            setDraft({ hour: getDraft().hour, minute: minuteValue });
+            paint();
+          });
+          face.append(num);
+        }
+      }
+    };
+
+    hourBtn.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      mode = "hour";
+      paint();
+    });
+    minuteBtn.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      mode = "minute";
+      paint();
+    });
+    amBtn.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      const current = to12(getDraft().hour);
+      setDraft({ hour: to24(current.hour12, "AM"), minute: getDraft().minute });
+      paint();
+    });
+    pmBtn.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      const current = to12(getDraft().hour);
+      setDraft({ hour: to24(current.hour12, "PM"), minute: getDraft().minute });
+      paint();
+    });
+    cancel.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      onCancel();
+    });
+    ok.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      onOk();
+    });
+
+    clock.append(readout, face, periodWrap);
+    panel.append(clock, actions);
+    panel.addEventListener("click", (event) => event.stopPropagation());
+    paint();
   };
 
   const bindDropdown = (root) => {
@@ -3636,11 +3921,93 @@
     draw();
   });
 
+  document.querySelectorAll("[data-uimi-timepicker]").forEach((root) => {
+    const input = root.querySelector(".uimi-input");
+    const toggle = root.querySelector(".uimi-timepicker__btn");
+    const panel = root.querySelector(".uimi-timepanel");
+    if (!input || !panel) return;
+    const variant = root.getAttribute("data-uimi-timepicker") || "basic";
+    let selected = parseTime(input.value) || { hour: 9, minute: 30 };
+    selected = { hour: selected.hour, minute: snap5(selected.minute) };
+    let draft = { ...selected };
+
+    const close = () => {
+      panel.hidden = true;
+    };
+    const applyInput = () => {
+      input.value = formatTime(selected.hour, selected.minute);
+    };
+    const mount = () => {
+      draft = { ...selected };
+      const getDraft = () => draft;
+      const setDraft = (next) => {
+        draft = { hour: next.hour, minute: snap5(next.minute) };
+      };
+      const onCancel = () => {
+        draft = { ...selected };
+        close();
+      };
+      const onOk = () => {
+        selected = { hour: draft.hour, minute: snap5(draft.minute) };
+        applyInput();
+        close();
+      };
+      if (variant === "analog") buildAnalogTimePanel(panel, getDraft, setDraft, onCancel, onOk);
+      else buildBasicTimePanel(panel, getDraft, setDraft, onCancel, onOk);
+    };
+
+    applyInput();
+    const open = (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      closePopovers(root);
+      if (panel.hidden) {
+        mount();
+        panel.hidden = false;
+      } else {
+        close();
+      }
+    };
+    input.addEventListener("click", open);
+    toggle?.addEventListener("click", open);
+  });
+
+  document.querySelectorAll("[data-uimi-timeparts]").forEach((root) => {
+    const hourSelect = root.querySelector('[data-part="hour"]');
+    const minuteSelect = root.querySelector('[data-part="minute"]');
+    const periodSelect = root.querySelector('[data-part="period"]');
+    if (!hourSelect || !minuteSelect || !periodSelect) return;
+    let selected = parseTime(root.getAttribute("data-value") || "") || { hour: 9, minute: 30 };
+    selected = { hour: selected.hour, minute: snap5(selected.minute) };
+    const draw = () => {
+      const { hour12, period } = to12(selected.hour);
+      fillSelect(hourSelect, hour12Options(), hour12);
+      fillSelect(minuteSelect, minuteOptions(), selected.minute);
+      fillSelect(periodSelect, periodOptions(), period);
+      root.setAttribute("data-value", formatTime(selected.hour, selected.minute));
+      root.querySelectorAll("select").forEach(upgradeSelect);
+      hourSelect.dispatchEvent(new Event("uimi:sync"));
+      minuteSelect.dispatchEvent(new Event("uimi:sync"));
+      periodSelect.dispatchEvent(new Event("uimi:sync"));
+    };
+    const commit = () => {
+      selected = {
+        hour: to24(Number(hourSelect.value), periodSelect.value),
+        minute: snap5(Number(minuteSelect.value)),
+      };
+      draw();
+    };
+    hourSelect.addEventListener("change", commit);
+    minuteSelect.addEventListener("change", commit);
+    periodSelect.addEventListener("change", commit);
+    draw();
+  });
+
   document.querySelectorAll("select.uimi-select, select.uimi-calendar__select").forEach(upgradeSelect);
   document.querySelectorAll("[data-uimi-dropdown]").forEach(bindDropdown);
 
   document.addEventListener("click", (event) => {
-    if (event.target.closest("[data-uimi-dropdown], [data-uimi-datepicker]")) return;
+    if (event.target.closest("[data-uimi-dropdown], [data-uimi-datepicker], [data-uimi-timepicker]")) return;
     closePopovers();
   });
 

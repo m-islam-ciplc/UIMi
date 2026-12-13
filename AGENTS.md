@@ -30,6 +30,7 @@ Other Cursor sessions must **not** dump every login/table/dashboard into the pro
 | Dashboard | `dashboard-a` … `dashboard-c` | `dashboard-a` |
 | Heading | `heading-a` (shade: A1 ACCOUNTS · A2 Accounts) · `heading-b` (plain: B1 ACCOUNTS · B2 Accounts) · `heading-c` (line: C1 ACCOUNTS · C2 Accounts) | `heading-a` (A1) |
 | Banner | `banner-a` (`.uimi-banner` surface — not a heading) | `banner-a` |
+| Time | `time-a` (basic 5-min AM/PM) · `time-b` (analog 5-min AM/PM) · `time-c` (hour/minute/AM·PM parts) | `time-a` |
 | Button radius | rounded / square / pill / `uimi-btn--oval` (catalog `#buttons` is 2×2) | rounded |
 | Table | plain · `--freeze-head` · `--freeze-col` · both+end | plain wrap |
 | Cards / forms / etc. | multiple demos on one page | one block only |
